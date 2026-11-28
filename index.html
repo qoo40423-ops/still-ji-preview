@@ -625,7 +625,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                     <span class="sj-promo-eyebrow">2026 DOUBLE 11 · 宅配限定</span>
                     <h2>雙 12 蛋黃酥限時優惠</h2>
                     <p>6 入蛋黃酥｜4 盒組 <strong>NT$1,250</strong>　·　10 盒組 <strong>NT$2,900</strong>　·　15 盒組 <strong>NT$4,300</strong></p>
-                    <p class="sj-promo-small">活動期間為 12/3 至 12/12，須於 12/12 23:59 前完成訂購及匯款；優惠金額須經店家確認，請勿自行轉帳。</p>
+                    <p class="sj-promo-small">活動期間為 12/3 12:00 至 12/12 23:59，須於 12/12 23:59 前完成訂購及匯款；優惠金額須經店家確認，請勿自行轉帳。</p>
                     <button type="button" class="sj-promo-order" onclick="showOrderChoices()">查看優惠並前往訂購 →</button>
                   </div>
                 </div>
@@ -1532,7 +1532,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             }).formatToParts(new Date());
             const d = Object.fromEntries(parts.map(x => [x.type, x.value]));
             const day = Number(d.year + d.month + d.day);
-            return day >= 20261203 && day <= 20261212;
+            return Date.now() >= Date.parse('2026-12-03T12:00:00+08:00') && Date.now() < Date.parse('2026-12-13T00:00:00+08:00');
         }
 
         function getCartDetails() {
@@ -2153,7 +2153,7 @@ function closeBrandStory() {
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const d=Object.fromEntries(parts.map(x=>[x.type,x.value]));
   const day=Number(d.year+d.month+d.day);
-  const active=day>=20261203 && day<=20261212;
+  const active=Date.now() >= Date.parse('2026-12-03T12:00:00+08:00') && Date.now() < Date.parse('2026-12-13T00:00:00+08:00');
   document.querySelectorAll('.sj-promo-price').forEach(el=>{el.textContent=active?el.dataset.promo:el.dataset.normal});
 })();
 </script>
@@ -2161,7 +2161,7 @@ function closeBrandStory() {
 (function(){
  const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const date=[d.find(x=>x.type==='year').value,d.find(x=>x.type==='month').value,d.find(x=>x.type==='day').value].join('-');
- const active=date>='2026-12-03'&&date<='2026-12-12';
+ const active=Date.now() >= Date.parse('2026-12-03T12:00:00+08:00') && Date.now() < Date.parse('2026-12-13T00:00:00+08:00');
  const promo=document.getElementById('homeDouble11Card'),awards=document.getElementById('homeAwardsCard');
  if(promo&&awards){promo.hidden=!active;awards.hidden=active;}
 })();
@@ -2172,7 +2172,7 @@ function closeBrandStory() {
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const date=Object.fromEntries(parts.map(x=>[x.type,x.value]));
   const day=Number(date.year+date.month+date.day);
-  const active=day>=20261203&&day<=20261212;
+  const active=Date.now() >= Date.parse('2026-12-03T12:00:00+08:00') && Date.now() < Date.parse('2026-12-13T00:00:00+08:00');
   if(!active)return;
   const fmt=n=>'NT$ '+n.toLocaleString('en-US');
   document.querySelectorAll('.sj-promo-price[data-original][data-offer]').forEach(el=>{
