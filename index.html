@@ -42,6 +42,7 @@
 .sj-calendar-grid button:hover:not(:disabled){background:#f5e9dc}
 .sj-calendar-grid button[aria-pressed="true"]{background:#79394a;color:#fff}
 .sj-calendar-grid button:disabled{color:#bdb8b3;background:#f7f7f7;cursor:not-allowed}
+.sj-calendar-grid button.sj-date-full:disabled{color:#aaa;background:#e9e7e5;text-decoration:line-through;opacity:1}
 .sj-calendar-grid .sj-empty{min-height:32px}
 </style>
 
@@ -1261,9 +1262,13 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             for(let day=1;day<=count;day++){
                 const d=new Date(month.getFullYear(),month.getMonth(),day),iso=sjIso(d);
                 const b=document.createElement('button');b.type='button';b.textContent=String(day);
-                b.disabled=!sjDateAllowed(iso);b.setAttribute('aria-pressed',String(iso===input.value));
-                b.setAttribute('aria-label',iso);
+                const deliveryFull = document.getElementById('orderMode').value === 'delivery' && deliveryFullDates.includes(iso);
+                b.disabled=deliveryFull || !sjDateAllowed(iso);
+                if(deliveryFull){b.classList.add('sj-date-full');b.title='宅配已額滿';b.setAttribute('aria-label',iso+'，宅配已額滿');}
+                else {b.setAttribute('aria-label',iso);}
+                b.setAttribute('aria-pressed',String(iso===input.value));
                 b.onclick=()=>{
+                    if(!sjDateAllowed(iso))return;
                     input.value=iso;
                     sjDatesByMode[document.getElementById('orderMode').value]=iso;
                     sjSyncDateDisplay();sjCloseCalendar();validateDate();
@@ -1374,6 +1379,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             }
 
             updateMinDateAndValue();
+            if (sjCalendarMonthDate) sjRenderCalendar();
             validateDate();
             calculateCart();
         }
