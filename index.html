@@ -1171,8 +1171,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         const disabledDates = [
              "2026-09-30", 
         ];
-        // 宅配 11/09 已滿單，不影響現場自取。
-        const deliveryFullDates = ["2026-11-09"];
+        // 宅配 11/09、12/07、12/08 已滿單，不影響現場自取。
+        const deliveryFullDates = ["2026-11-09", "2026-12-07", "2026-12-08"];
         function isClosedOrderDate_(date) {
             return disabledDates.includes(date) ||
                 (document.getElementById("orderMode").value === "delivery" && deliveryFullDates.includes(date));
