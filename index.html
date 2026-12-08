@@ -625,7 +625,10 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                   <div class="sj-promo-content">
                     <span class="sj-promo-eyebrow">2026 DOUBLE 11 · 宅配限定</span>
                     <h2>雙 12 蛋黃酥限時優惠</h2>
-                    <p>6 入蛋黃酥｜4 盒組 <strong>NT$1,250</strong>　·　10 盒組 <strong>NT$2,900</strong>　·　15 盒組 <strong>NT$4,300</strong></p>
+                    <p>6 入蛋黃酥優惠組合</p>
+                    <p>4 盒組 <strong>NT$1,250</strong></p>
+                    <p>10 盒組 <strong>NT$2,900</strong></p>
+                    <p>15 盒組 <strong>NT$4,300</strong></p>
                     <p class="sj-promo-small">活動期間為 12/3 12:00 至 12/12 23:59，須於 12/12 23:59 前完成訂購及匯款；優惠金額須經店家確認，請勿自行轉帳。</p>
                     <button type="button" class="sj-promo-order" onclick="showOrderChoices()">查看優惠並前往訂購 →</button>
                   </div>
@@ -1172,8 +1175,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         const disabledDates = [
              "2026-09-30", 
         ];
-        // 宅配 11/09、12/07、12/08 已滿單，不影響現場自取。
-        const deliveryFullDates = ["2026-11-09", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-11", "2026-12-15", "2026-12-14"];
+        // 宅配指定日期已額滿，不影響現場自取。
+        const deliveryFullDates = ["2026-11-09", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-11", "2026-12-15", "2026-12-14", "2026-12-10"];
         function isClosedOrderDate_(date) {
             return disabledDates.includes(date) ||
                 (document.getElementById("orderMode").value === "delivery" && deliveryFullDates.includes(date));
