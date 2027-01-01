@@ -1667,7 +1667,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 
             const extraBagQty=Math.max(0,parseInt(document.getElementById('bagQty').value,10)||0);
             bagQty=extraBagQty+bundleIncludedBagQty; bagPrice=extraBagQty*20;
-            if(bundleIncludedBagQty)selectedItems.push(`含提袋優惠組合：不織布提袋 × ${bundleIncludedBagQty}個`);
+            if(bundleIncludedBagQty)selectedItems.push(`含提袋優惠價所附不織布提袋 × ${bundleIncludedBagQty}個`);
             if(extraBagQty)selectedItems.push(`另加購不織布提袋 × ${extraBagQty}個`);
             if(isDouble11TW()){if(qualifyingSubtotal>=7500)discountAmount=300;else if(qualifyingSubtotal>=6000)discountAmount=240;else if(qualifyingSubtotal>=4500)discountAmount=180;else if(qualifyingSubtotal>=3000)discountAmount=120;}
             if(discountAmount)selectedItems.push('春節滿額折扣 -NT$'+discountAmount.toLocaleString('zh-TW'));
