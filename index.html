@@ -551,7 +551,28 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 .sj-nav-links{margin-left:auto!important;flex:0 1 auto!important;order:1!important;justify-content:flex-end!important;gap:5px!important;}
 .sj-nav-links a,.sj-nav-links button{font-family:var(--sj-font)!important;font-weight:700!important;font-size:.91rem!important;}
 @media(max-width:700px){.sj-top-nav-inner{flex-wrap:wrap!important;gap:5px!important;padding:8px 12px!important;}.sj-nav-links{flex-basis:100%!important;width:100%!important;justify-content:flex-end!important;overflow-x:auto!important;}.sj-nav-links a,.sj-nav-links button{font-size:.83rem!important;padding:8px 9px!important;}}
-</style></head>
+</style>
+<style id="sj-promo-cards-cleanup">
+.sj-promo-content-new{max-width:100%!important}
+.sj-promo-columns{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.15rem 0;text-align:left}
+.sj-promo-column{min-width:0;padding:1rem;border:1px solid #e8dbc5;border-radius:1rem;background:rgba(255,253,249,.82)}
+.sj-promo-column h3{font:700 1rem/1.5 "Noto Serif TC","Songti TC",serif;letter-spacing:.04em;margin:0 0 .8rem;padding-bottom:.55rem;border-bottom:1px solid #e8dbc5}
+.sj-promo-deal{display:grid;grid-template-columns:1fr auto;gap:.12rem .5rem;padding:.55rem 0;border-bottom:1px solid #eee5d9}
+.sj-promo-deal:last-of-type{border-bottom:0}
+.sj-promo-deal>span{font-size:.8rem;color:#70584a;align-self:center}
+.sj-promo-deal strong{font:700 1.15rem Georgia,serif;color:#8b3d46}
+.sj-promo-deal small{grid-column:1/-1;color:#8a7b6d;font-size:.7rem}
+.sj-promo-deal em{grid-column:1/-1;color:#8b6b3f;font-size:.72rem;font-style:normal;font-weight:650}
+.sj-promo-discount{display:flex;justify-content:space-between;gap:.5rem;padding:.62rem .1rem;border-bottom:1px solid #eee5d9;font-size:.82rem}
+.sj-promo-discount strong{color:#8b3d46}
+.sj-promo-footnote{font-size:.7rem!important;line-height:1.7!important;color:#8a7b6d!important;margin:.7rem 0 0!important}
+.sj-promo-period{text-align:center;color:#806f60;font-size:.75rem;margin:.6rem 0 1rem}
+.sj-bag-offer{display:inline-block;color:#8b6b3f;font-weight:700;font-size:.72rem;border:1px solid #e8dbc5;border-radius:999px;padding:.08rem .5rem;background:#fbf6ed}
+.sj-bag-select{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;color:#70584a}
+.sj-bag-select select{max-width:100%;font-size:.75rem!important;min-height:2.2rem!important}
+@media(max-width:560px){.sj-promo-columns{grid-template-columns:1fr;gap:.7rem}.sj-promo-column{padding:.85rem}.sj-promo-deal{padding:.45rem 0}}
+</style>
+</head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen py-10 px-4">
 <nav class="sj-top-nav" aria-label="網站主要導覽"><div class="sj-top-nav-inner">
 <a class="sj-nav-brand" href="index.html" aria-label="紀家烘焙坊 回首頁"><span>紀家烘焙坊</span><img src="https://qoo40423-ops.github.io/STILL-JI/images/stillji-logo-transparent.png" alt="Still Ji 標誌"></a>
@@ -621,11 +642,26 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                     <p><strong>六屆肯定，持續用心</strong>每一份支持，都是我們繼續堅持手作的動力。</p>
                 </div>
                 <div class="sj-home-promo" id="homeDouble11Card" hidden>
-                  
-                  <div class="sj-promo-content">
+                  <div class="sj-promo-content sj-promo-content-new">
                     <span class="sj-promo-eyebrow">2027 LUNAR NEW YEAR · 宅配限定</span>
                     <h2>春節早鳥蛋黃酥限時優惠</h2>
-                    <p>6 入蛋黃酥春節早鳥組合｜宅配限定</p><p>4 盒組｜原價含運 $1,350 起，早鳥 $1,250 起，現省 $100</p><p>10 盒組｜原價含運 $3,170 起，早鳥 $2,900 起，現省 $270</p><p>15 盒組｜原價含運 $4,670 起，早鳥 $4,300 起，現省 $370</p><p class="sj-promo-small">早鳥限定提袋加價贈：4盒加價 $150 贈4個、10盒加價 $200 贈10個、15盒加價 $200 贈15個。</p><p>12 入／15 入滿額折扣：滿 $3,000 折 $120、滿 $4,500 折 $180、滿 $6,000 折 $240、滿 $7,500 折 $300。</p><p class="sj-promo-small">活動期間 2027/01/01–01/19。滿額折扣僅計算 12 入及 15 入禮盒，6 入組合不列入門檻。</p>
+                    <div class="sj-promo-columns">
+                      <section class="sj-promo-column">
+                        <h3>6入｜早鳥組合價</h3>
+                        <div class="sj-promo-deal"><span>4盒組</span><strong>$1,250</strong><small>原價 $1,350｜省 $100</small><em>提袋加購 +$150・送4個</em></div>
+                        <div class="sj-promo-deal"><span>10盒組</span><strong>$2,900</strong><small>原價 $3,170｜省 $270</small><em>提袋加購 +$200・送10個</em></div>
+                        <div class="sj-promo-deal"><span>15盒組</span><strong>$4,300</strong><small>原價 $4,670｜省 $370</small><em>提袋加購 +$200・送15個</em></div>
+                      </section>
+                      <section class="sj-promo-column">
+                        <h3>12入 &amp; 15入｜滿額折抵</h3>
+                        <div class="sj-promo-discount"><span>滿 $3,000</span><strong>現折 $120</strong></div>
+                        <div class="sj-promo-discount"><span>滿 $4,500</span><strong>現折 $180</strong></div>
+                        <div class="sj-promo-discount"><span>滿 $6,000</span><strong>現折 $240</strong></div>
+                        <div class="sj-promo-discount"><span>滿 $7,500</span><strong>現折 $300</strong></div>
+                        <p class="sj-promo-footnote">12入、15入可混搭累計；6入組合不列入滿額門檻。</p>
+                      </section>
+                    </div>
+                    <p class="sj-promo-period">活動期間｜2027/01/01–01/19</p>
                     <button type="button" class="sj-promo-order" onclick="showOrderChoices()">查看優惠並前往訂購 →</button>
                   </div>
                 </div>
@@ -893,9 +929,9 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                     </div>
 
                     <div id="deliveryProductBox" class="hidden space-y-3">
-<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1350" onchange="calculateCart()"><span>6入 × 4盒（24顆）<strong class="block text-amber-700" id="bundlePrice_1">春節早鳥優惠（含運）</strong></span></label><input type="number" id="qty_1" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600">不含袋：原價含運 <s>NT$1,350</s> → 早鳥 <b class="text-amber-700">NT$1,250</b>（現省 <b class="text-rose-700">NT$100</b>）<br><span class="font-semibold text-amber-700">🎁 早鳥限定提袋加價贈</span>：加價 NT$150，即贈不織布提袋 4 個（原價含運 NT$1,430，優惠價 NT$1,400，現省 NT$30）</div><label class="text-xs">提袋優惠 <select id="bagMode_1" onchange="calculateCart()" class="border rounded p-1"><option value="none">不加購提袋｜NT$1,250</option><option value="included">加價 NT$150｜加贈提袋 4 個（NT$1,400）</option></select></label></div>
-<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3170" onchange="calculateCart()"><span>6入 × 10盒（60顆）<strong class="block text-amber-700" id="bundlePrice_2">春節早鳥優惠（含運）</strong></span></label><input type="number" id="qty_2" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600">不含袋：原價含運 <s>NT$3,170</s> → 早鳥 <b class="text-amber-700">NT$2,900</b>（現省 <b class="text-rose-700">NT$270</b>）<br><span class="font-semibold text-amber-700">🎁 早鳥限定提袋加價贈</span>：加價 NT$200，即贈不織布提袋 10 個（原價含運 NT$3,370，優惠價 NT$3,100，現省 NT$270）</div><label class="text-xs">提袋優惠 <select id="bagMode_2" onchange="calculateCart()" class="border rounded p-1"><option value="none">不加購提袋｜NT$2,900</option><option value="included">加價 NT$200｜加贈提袋 10 個（NT$3,100）</option></select></label></div>
-<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4670" onchange="calculateCart()"><span>6入 × 15盒（90顆）<strong class="block text-amber-700" id="bundlePrice_3">春節早鳥優惠（含運）</strong></span></label><input type="number" id="qty_3" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600">不含袋：原價含運 <s>NT$4,670</s> → 早鳥 <b class="text-amber-700">NT$4,300</b>（現省 <b class="text-rose-700">NT$370</b>）<br><span class="font-semibold text-amber-700">🎁 早鳥限定提袋加價贈</span>：加價 NT$200，即贈不織布提袋 15 個（原價含運 NT$4,970，優惠價 NT$4,500，現省 NT$470）</div><label class="text-xs">提袋優惠 <select id="bagMode_3" onchange="calculateCart()" class="border rounded p-1"><option value="none">不加購提袋｜NT$4,300</option><option value="included">加價 NT$200｜加贈提袋 15 個（NT$4,500）</option></select></label></div>                        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-xl hover:bg-gray-50/50">
+<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1350" onchange="calculateCart()"><span>6入 × 4盒（24顆）<strong class="block text-amber-700" id="bundlePrice_1">春節早鳥優惠（含運）</strong></span></label><input type="number" id="qty_1" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600">不含袋：原價含運 <s>NT$1,350</s> → 早鳥 <b class="text-amber-700">NT$1,250</b>（現省 <b class="text-rose-700">NT$100</b>）<br><span class="sj-bag-offer">提袋加購</span>　加 $150・送 4 個（優惠價 $1,400）</div><label class="sj-bag-select">提袋方案 <select id="bagMode_1" onchange="calculateCart()" class="border rounded p-1"><option value="none">不加購｜$1,250</option><option value="included">加 $150・送 4 個｜$1,400</option></select></label></div>
+<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3170" onchange="calculateCart()"><span>6入 × 10盒（60顆）<strong class="block text-amber-700" id="bundlePrice_2">春節早鳥優惠（含運）</strong></span></label><input type="number" id="qty_2" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600">不含袋：原價含運 <s>NT$3,170</s> → 早鳥 <b class="text-amber-700">NT$2,900</b>（現省 <b class="text-rose-700">NT$270</b>）<br><span class="sj-bag-offer">提袋加購</span>　加 $200・送 10 個（優惠價 $3,100）</div><label class="sj-bag-select">提袋方案 <select id="bagMode_2" onchange="calculateCart()" class="border rounded p-1"><option value="none">不加購｜$2,900</option><option value="included">加 $200・送 10 個｜$3,100</option></select></label></div>
+<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4670" onchange="calculateCart()"><span>6入 × 15盒（90顆）<strong class="block text-amber-700" id="bundlePrice_3">春節早鳥優惠（含運）</strong></span></label><input type="number" id="qty_3" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600">不含袋：原價含運 <s>NT$4,670</s> → 早鳥 <b class="text-amber-700">NT$4,300</b>（現省 <b class="text-rose-700">NT$370</b>）<br><span class="sj-bag-offer">提袋加購</span>　加 $200・送 15 個（優惠價 $4,500）</div><label class="sj-bag-select">提袋方案 <select id="bagMode_3" onchange="calculateCart()" class="border rounded p-1"><option value="none">不加購｜$4,300</option><option value="included">加 $200・送 15 個｜$4,500</option></select></label></div>                        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-xl hover:bg-gray-50/50">
                             <label class="flex items-center space-x-3 cursor-pointer text-sm font-medium text-gray-700">
                                 <div class="flex items-center justify-between p-3 border border-gray-200 rounded-xl hover:bg-gray-50/50">
                             <label class="flex items-center space-x-3 cursor-pointer text-sm font-medium text-gray-700">
