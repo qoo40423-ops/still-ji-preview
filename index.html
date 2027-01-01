@@ -929,30 +929,89 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                     </div>
 
                     <div id="deliveryProductBox" class="hidden space-y-3">
-<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1350" onchange="calculateCart()"><span class="w-full flex items-center justify-between gap-2 flex-wrap"><b>6入 × 4盒（24顆）</b><strong class="text-amber-700 whitespace-nowrap">早鳥 NT$1,250 <small class="text-rose-700">（省 NT$100）</small></strong></span></label><input type="number" id="qty_1" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600"><span class="sj-bag-offer">含提袋優惠價 NT$1,400</span>（原價含運 NT$1,430，省 NT$30）</div><label class="sj-bag-select">提袋方案 <select id="bagMode_1" onchange="calculateCart()" class="border rounded p-1"><option value="none">不含提袋｜$1,250</option><option value="included">含提袋優惠價｜$1,400</option></select></label></div>
-<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3170" onchange="calculateCart()"><span class="w-full flex items-center justify-between gap-2 flex-wrap"><b>6入 × 10盒（60顆）</b><strong class="text-amber-700 whitespace-nowrap">早鳥 NT$2,900 <small class="text-rose-700">（省 NT$270）</small></strong></span></label><input type="number" id="qty_2" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600"><span class="sj-bag-offer">含提袋優惠價 NT$3,100</span>（原價含運 NT$3,370，省 NT$270）</div><label class="sj-bag-select">提袋方案 <select id="bagMode_2" onchange="calculateCart()" class="border rounded p-1"><option value="none">不含提袋｜$2,900</option><option value="included">含提袋優惠價｜$3,100</option></select></label></div>
-<div class="p-3 border rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><label class="flex items-center gap-3 text-sm"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4670" onchange="calculateCart()"><span class="w-full flex items-center justify-between gap-2 flex-wrap"><b>6入 × 15盒（90顆）</b><strong class="text-amber-700 whitespace-nowrap">早鳥 NT$4,300 <small class="text-rose-700">（省 NT$370）</small></strong></span></label><input type="number" id="qty_3" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center"></div><div class="text-xs leading-6 text-gray-600"><span class="sj-bag-offer">含提袋優惠價 NT$4,500</span>（原價含運 NT$4,970，省 NT$470）</div><label class="sj-bag-select">提袋方案 <select id="bagMode_3" onchange="calculateCart()" class="border rounded p-1"><option value="none">不含提袋｜$4,300</option><option value="included">含提袋優惠價｜$4,500</option></select></label></div>                        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-xl hover:bg-gray-50/50">
-                            <label class="flex items-center space-x-3 cursor-pointer text-sm font-medium text-gray-700">
-                                <div class="flex items-center justify-between p-3 border border-gray-200 rounded-xl hover:bg-gray-50/50">
-                            <label class="flex items-center space-x-3 cursor-pointer text-sm font-medium text-gray-700">
-                                <input type="checkbox" name="productCheck" id="check_12" value="12入禮盒" data-price="600" onchange="calculateCart()" class="w-4 h-4 text-amber-600 border-gray-300 rounded focus:ring-amber-500">
-                                <div>
-                                    <span>12入禮盒 <span class="text-amber-700 font-bold ml-1">(NT$ 600 / 盒)</span></span>
-                                </div>
-                            </label>
-                            <input type="number" id="qty_12" min="1" value="1" disabled oninput="calculateCart()" class="w-16 px-2 py-1 text-center border border-gray-300 rounded-md bg-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
-                        </div>
-                        <input type="checkbox" name="productCheck" id="check_15" value="15入禮盒" data-price="750" onchange="calculateCart()" class="w-4 h-4 text-amber-600 border-gray-300 rounded focus:ring-amber-500">
-                                <div>
-                                    <span>15入禮盒 <span class="text-amber-700 font-bold ml-1">(NT$ 750 / 盒)</span></span>
-                                </div>
-                            </label>
-                            <input type="number" id="qty_15" min="1" value="1" disabled oninput="calculateCart()" class="w-16 px-2 py-1 text-center border border-gray-300 rounded-md bg-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm">
-                        </div>
-                    </div>
-                </div>
+<style>
+.sj-delivery-accordion{border:1px solid #e8dbc5;border-radius:1rem;background:#fffdf9;overflow:hidden}
+.sj-delivery-accordion>summary{list-style:none;cursor:pointer;padding:.9rem 1rem;font-weight:700;color:#5f493d;display:flex;align-items:center;gap:.65rem}
+.sj-delivery-accordion>summary::-webkit-details-marker,.sj-sub-accordion>summary::-webkit-details-marker{display:none}
+.sj-delivery-accordion>summary::before{content:"＋";font-size:1.05rem;color:#9a7048}
+.sj-delivery-accordion[open]>summary::before{content:"－"}
+.sj-delivery-accordion[open]>summary{border-bottom:1px solid #eee5d9;background:#fbf6ed}
+.sj-delivery-content{padding:.75rem;display:grid;gap:.65rem}
+.sj-sub-accordion{border:1px solid #eee5d9;border-radius:.8rem;background:white;overflow:hidden}
+.sj-sub-accordion>summary{list-style:none;cursor:pointer;padding:.75rem .85rem;font-size:.9rem;font-weight:650;color:#6f5949;display:flex;align-items:center;gap:.5rem}
+.sj-sub-accordion>summary::before{content:"＋";color:#a17a50}
+.sj-sub-accordion[open]>summary::before{content:"－"}
+.sj-sub-content{padding:.15rem .85rem .85rem;display:grid;gap:.55rem}
+.sj-bundle-main{font-size:.88rem;line-height:1.7;color:#59483e}
+.sj-bundle-main strong{color:#8b3d46}
+.sj-bundle-meta{font-size:.75rem;color:#89796b;line-height:1.65}
+.sj-bundle-select{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.8rem;color:#70584a}
+.sj-bundle-select select{font-size:.8rem;min-height:2.2rem;border:1px solid #ded2c3;border-radius:.5rem;padding:.3rem .5rem;background:white}
+.sj-bundle-pick{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:650;color:#5f493d}
+.sj-standard-product{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.85rem;background:white;border:1px solid #eee5d9;border-radius:.8rem}
+</style>
+<details class="sj-delivery-accordion">
+  <summary>6入宅配</summary>
+  <div class="sj-delivery-content">
+    <details class="sj-sub-accordion">
+      <summary>6入 4盒</summary>
+      <div class="sj-sub-content">
+        <div class="sj-bundle-main"><strong>6入 × 4盒（24顆）　早鳥 NT$1,250</strong>（原價 NT$1,350，省 NT$100）</div>
+        <div class="sj-bundle-meta"><strong class="sj-bag-offer">含提袋優惠價 NT$1,400</strong>（原價含運 NT$1,430，省 NT$30）</div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1350" onchange="calculateCart()"> 選擇此方案</label>
+          <label class="text-xs text-gray-500 flex items-center gap-1">數量 <input type="number" id="qty_1" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center bg-gray-100"></label>
+        </div>
+        <label class="sj-bundle-select">選擇方案 <select id="bagMode_1" onchange="calculateCart()"><option value="none">不含提袋｜NT$1,250</option><option value="included">含提袋優惠價｜NT$1,400</option></select></label>
+      </div>
+    </details>
+    <details class="sj-sub-accordion">
+      <summary>6入 10盒</summary>
+      <div class="sj-sub-content">
+        <div class="sj-bundle-main"><strong>6入 × 10盒（60顆）　早鳥 NT$2,900</strong>（原價 NT$3,170，省 NT$270）</div>
+        <div class="sj-bundle-meta"><strong class="sj-bag-offer">含提袋優惠價 NT$3,100</strong>（原價含運 NT$3,370，省 NT$270）</div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3170" onchange="calculateCart()"> 選擇此方案</label>
+          <label class="text-xs text-gray-500 flex items-center gap-1">數量 <input type="number" id="qty_2" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center bg-gray-100"></label>
+        </div>
+        <label class="sj-bundle-select">選擇方案 <select id="bagMode_2" onchange="calculateCart()"><option value="none">不含提袋｜NT$2,900</option><option value="included">含提袋優惠價｜NT$3,100</option></select></label>
+      </div>
+    </details>
+    <details class="sj-sub-accordion">
+      <summary>6入 15盒</summary>
+      <div class="sj-sub-content">
+        <div class="sj-bundle-main"><strong>6入 × 15盒（90顆）　早鳥 NT$4,300</strong>（原價 NT$4,670，省 NT$370）</div>
+        <div class="sj-bundle-meta"><strong class="sj-bag-offer">含提袋優惠價 NT$4,500</strong>（原價含運 NT$4,970，省 NT$470）</div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4670" onchange="calculateCart()"> 選擇此方案</label>
+          <label class="text-xs text-gray-500 flex items-center gap-1">數量 <input type="number" id="qty_3" min="1" value="1" disabled oninput="calculateCart()" class="w-16 border rounded p-1 text-center bg-gray-100"></label>
+        </div>
+        <label class="sj-bundle-select">選擇方案 <select id="bagMode_3" onchange="calculateCart()"><option value="none">不含提袋｜NT$4,300</option><option value="included">含提袋優惠價｜NT$4,500</option></select></label>
+      </div>
+    </details>
+  </div>
+</details>
+<details class="sj-delivery-accordion">
+  <summary>12入宅配</summary>
+  <div class="sj-delivery-content">
+    <label class="sj-standard-product">
+      <span class="text-sm font-medium">12入禮盒 <strong class="text-amber-700">NT$600／盒</strong></span>
+      <span class="flex items-center gap-2"><input type="checkbox" name="productCheck" id="check_12" value="12入禮盒" data-price="600" onchange="calculateCart()" class="w-4 h-4"><input type="number" id="qty_12" min="1" value="1" disabled oninput="calculateCart()" class="w-16 px-2 py-1 text-center border border-gray-300 rounded-md bg-gray-100 text-sm" aria-label="12入禮盒數量">盒</span>
+    </label>
+  </div>
+</details>
+<details class="sj-delivery-accordion">
+  <summary>15入宅配</summary>
+  <div class="sj-delivery-content">
+    <label class="sj-standard-product">
+      <span class="text-sm font-medium">15入禮盒 <strong class="text-amber-700">NT$750／盒</strong></span>
+      <span class="flex items-center gap-2"><input type="checkbox" name="productCheck" id="check_15" value="15入禮盒" data-price="750" onchange="calculateCart()" class="w-4 h-4"><input type="number" id="qty_15" min="1" value="1" disabled oninput="calculateCart()" class="w-16 px-2 py-1 text-center border border-gray-300 rounded-md bg-gray-100 text-sm" aria-label="15入禮盒數量">盒</span>
+    </label>
+  </div>
+</details>
+</div>
 
-                <!-- V20: additional gift boxes (preview only; backend not yet enabled) -->
+<!-- V20: additional gift boxes (preview only; backend not yet enabled) -->
                 <section id="additionalGiftBoxes" class="mt-5 p-4 rounded-2xl border border-amber-200 bg-amber-50/30 space-y-3">
                     <div class="font-bold text-gray-800">🍪 其他糕點禮盒</div>
                     <p class="text-xs text-gray-600">每盒為單一品項，線上僅提供 12 入禮盒；可與蛋黃酥一起選購。單片／單顆歡迎來電洽詢：<a href="tel:047270717" class="underline">04-7270717</a>。</p>
