@@ -1722,7 +1722,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                     const parcels = hasCheck1 && totalRegularBoxes <= 3 ? 1 : rate.parcels;
                     const remoteFee = isRemoteAddress() ? parcels * 10 : 0;
                     const selectedShipDate = document.getElementById('orderDate')?.value || '';
-                    const peakFee = selectedShipDate >= '2027-01-18' ? parcels * 10 : 0;
+                    const peakFee = selectedShipDate >= '2027-01-18' && selectedShipDate <= '2027-02-03' ? parcels * 10 : 0;
                     shippingFee += remoteFee + peakFee;
                 }
                 eggShippingComputed = shippingFee;
@@ -2283,18 +2283,18 @@ function closeBrandStory() {
   <div class="sj-announcement-panel">
     <p class="sj-announcement-kicker">2027 春節繁盛期間｜宅配重要公告</p>
     <h2 id="sjDeliveryAnnouncementTitle">春節物流配送提醒</h2>
-    <p class="sj-announcement-lead">為確保春節期間的服務品質，建議提早交寄您的包裹。春節期間物流量較大，配送時程可能受到影響，請預留收貨時間。</p>
+    <p class="sj-announcement-lead">為確保春節期間的服務品質，建議提早交寄您的包裹。<br>春節期間物流量較大，配送時程可能受到影響，請預留收貨時間。</p>
     <div class="sj-announcement-period">01/18（一）— 02/14（日）</div>
     <ul>
-      <li>春節繁盛期間恕無法指定到貨日期及時段，亦無法保證隔日配達。</li>
-      <li>離島地區可能因航班載能受限，無法掌握確切到貨日，敬請留意商品效期。</li>
-      <li>部分需等待入倉的特殊站點，配送時間可能較長，寄件前請自行評估。</li>
+      <li>春節繁盛期間，黑貓宅急便恕無法指定到貨日期及時段，亦無法保證隔日配達。</li>
     </ul>
-    <div class="sj-announcement-period">01/18（一）— 02/05（五）</div>
-    <ul><li>春節繁盛期間，黑貓調整適用運費，每件包裹將額外酌收 NT$10 繁盛期處理費。</li></ul>
+    <div class="sj-announcement-period">01/18（一）— 02/03（三）</div>
+    <ul>
+      <li>春節繁盛期間，黑貓調整適用運費，每件包裹將額外酌收 NT$10 繁盛期處理費。</li>
+    </ul>
     <div class="sj-announcement-period">春節前最後出貨日：02/03（三）</div>
     <p class="sj-announcement-note"><strong>暫停出貨期間：02/04（四）～02/09（二）</strong><br>期間暫停宅配服務，請提前安排訂購與收貨時間。</p>
-    <p class="sj-announcement-note">提醒您：出貨日期不等於到貨日期。春節期間物流量較大，實際到貨時間可能有所延後，敬請預留配送緩衝時間。</p>
+    <p class="sj-announcement-note"><strong>提醒您：</strong><br>出貨日期不等於到貨日期，僅能保證出貨日，無法保證實際到貨時間，敬請預留配送緩衝時間。</p>
     <label class="sj-announcement-ack">
       <input type="checkbox" id="sjDeliveryAnnouncementCheck" disabled>
       <span>我已了解上述配送調整，並同意配合物流安排及可能的到貨延遲。</span>
