@@ -648,9 +648,9 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                     <div class="sj-promo-columns">
                       <section class="sj-promo-column">
                         <h3>6入｜早鳥組合價</h3>
-                        <div class="sj-promo-deal"><b>6入 × 4盒（24顆）</b><small>原價含運 <s>NT$1,430</s> → 早鳥 <strong>NT$1,400</strong>（省 NT$30）</small><em>附 4 個不織布提袋</em></div>
-                        <div class="sj-promo-deal"><b>6入 × 10盒（60顆）</b><small>原價含運 <s>NT$3,370</s> → 早鳥 <strong>NT$3,100</strong>（省 NT$270）</small><em>附 10 個不織布提袋</em></div>
-                        <div class="sj-promo-deal"><b>6入 × 15盒（90顆）</b><small>原價含運 <s>NT$4,970</s> → 早鳥 <strong>NT$4,500</strong>（省 NT$470）</small><em>附 15 個不織布提袋</em></div>
+                        <div class="sj-promo-deal"><b>6入 × 4盒（24顆）</b><small>含提袋優惠價 <strong>NT$1,400</strong></small><em>附 4 個不織布提袋</em></div>
+                        <div class="sj-promo-deal"><b>6入 × 10盒（60顆）</b><small>含提袋優惠價 <strong>NT$3,100</strong></small><em>附 10 個不織布提袋</em></div>
+                        <div class="sj-promo-deal"><b>6入 × 15盒（90顆）</b><small>含提袋優惠價 <strong>NT$4,500</strong></small><em>附 15 個不織布提袋</em></div>
                       </section>
                       <section class="sj-promo-column">
                         <h3>12入 &amp; 15入｜滿額折抵</h3>
@@ -658,10 +658,10 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                         <div class="sj-promo-discount"><span>滿 $4,500</span><strong>現折 $180</strong></div>
                         <div class="sj-promo-discount"><span>滿 $6,000</span><strong>現折 $240</strong></div>
                         <div class="sj-promo-discount"><span>滿 $7,500</span><strong>現折 $300</strong></div>
-                        <p class="sj-promo-footnote">12入、15入可混搭累計；6入組合不列入滿額門檻。</p>
+                        <p class="sj-promo-footnote">12入、15入可混搭累計</p><p class="sj-promo-footnote"><strong>6入組合不列入滿額門檻</strong></p>
                       </section>
                     </div>
-                    <p class="sj-promo-period">活動期間｜2027/01/01–01/19</p>
+                    <p class="sj-promo-period">活動期間：2027/01/05（二）－01/19（二）</p><p class="sj-promo-footnote">※ 須於活動期間內完成下單並匯款完畢，方享優惠資格。</p>
                     <button type="button" class="sj-promo-order" onclick="showOrderChoices()">查看優惠並前往訂購 →</button>
                   </div>
                 </div>
@@ -1634,7 +1634,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             }).formatToParts(new Date());
             const d = Object.fromEntries(parts.map(x => [x.type, x.value]));
             const day = Number(d.year + d.month + d.day);
-            return Date.now() >= Date.parse('2027-01-01T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
+            return Date.now() >= Date.parse('2027-01-05T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
         }
 
         function getCartDetails() {
@@ -2259,7 +2259,7 @@ function closeBrandStory() {
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const d=Object.fromEntries(parts.map(x=>[x.type,x.value]));
   const day=Number(d.year+d.month+d.day);
-  const active=Date.now() >= Date.parse('2027-01-01T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
+  const active=Date.now() >= Date.parse('2027-01-05T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
   document.querySelectorAll('.sj-promo-price').forEach(el=>{el.textContent=active?el.dataset.promo:el.dataset.normal});
 })();
 </script>
@@ -2267,7 +2267,7 @@ function closeBrandStory() {
 (function(){
  const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const date=[d.find(x=>x.type==='year').value,d.find(x=>x.type==='month').value,d.find(x=>x.type==='day').value].join('-');
- const active=Date.now() >= Date.parse('2027-01-01T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
+ const active=Date.now() >= Date.parse('2027-01-05T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
  const promo=document.getElementById('homeDouble11Card'),awards=document.getElementById('homeAwardsCard');
  if(promo&&awards){promo.hidden=!active;awards.hidden=active;}const ps=[1400,3100,4500];ps.forEach((p,i)=>{const l=document.getElementById('bundlePrice_'+(i+1));if(l)l.textContent=active?'春節早鳥 NT
 })();
