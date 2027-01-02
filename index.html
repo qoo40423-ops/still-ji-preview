@@ -599,10 +599,35 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 @media(max-width:560px){#sjDeliveryAnnouncement{padding:.55rem}#sjDeliveryAnnouncement .sj-announcement-panel{max-height:94vh;padding:1rem;border-radius:1rem}#sjDeliveryAnnouncement ul{font-size:.9rem;line-height:1.6}}
 </style>
 <style id="sj-2027-delivery-ui-polish">
-/* 僅調整宅配公告的繼續按鈕為品牌咖啡色，其餘沿用原本樣式 */
+/* 宅配商品選項原有排版保留；僅將公告繼續按鈕改為咖啡色 */
 #sjDeliveryAnnouncement .sj-announcement-actions button{background:#49352b;color:#fffaf2}
 #sjDeliveryAnnouncement .sj-announcement-actions button:hover:not(:disabled){background:#624838}
 #sjDeliveryAnnouncement .sj-announcement-actions button:disabled{background:#d8d0c7;color:#fff}
+.sj-delivery-accordion{border-color:#e9dfd1;background:#fffdf9}
+.sj-delivery-accordion>summary{font-family:var(--sj-font)!important;font-size:.95rem;font-weight:750;color:#49352b}
+.sj-delivery-accordion>summary::before{color:#8b6b4f}
+.sj-delivery-accordion[open]>summary{background:#f6f0e7;border-bottom-color:#e9dfd1}
+.sj-delivery-content,.sj-delivery-content *{font-family:var(--sj-font)!important;box-sizing:border-box}
+.sj-bundle-card{gap:.55rem;border-color:#e9dfd1;background:#fffefa}
+.sj-bundle-heading{display:flex;align-items:center;gap:.65rem;margin:0;cursor:pointer;font-size:.9rem;line-height:1.6}
+.sj-bundle-heading input[type=checkbox],.sj-standard-name input[type=checkbox]{width:1.08rem;height:1.08rem;flex:0 0 auto;margin:0;accent-color:#49352b}
+.sj-bundle-title{font-size:.92rem!important;font-weight:750!important;color:#49352b!important;line-height:1.6}
+.sj-bundle-price-line{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+.sj-bundle-price{font-size:1rem;font-weight:800;color:#49352b;letter-spacing:0}
+.sj-bundle-price-line del{font-size:.82rem;color:#9a8b7d;font-weight:500}
+.sj-bundle-bag strong{font-size:.84rem;color:#70584a;font-weight:650}
+.sj-bundle-qty{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;font-size:.82rem;color:#70584a;font-weight:600}
+.sj-bundle-qty input,.sj-standard-qty input{width:4.2rem!important;min-height:2.25rem!important;padding:.3rem!important;text-align:center;border:1px solid #ded2c3!important;border-radius:.55rem!important;background:#fffefa!important;color:#49352b!important;font-size:.88rem!important}
+.sj-bundle-qty input:disabled,.sj-standard-qty input:disabled{background:#f1eee9!important;color:#9b9188!important}
+.sj-standard-product{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.85rem .9rem;background:#fffefa;border:1px solid #e9dfd1;border-radius:.85rem;font-size:.9rem;line-height:1.6}
+.sj-standard-name{display:flex;align-items:center;gap:.55rem;min-width:0;font-size:.9rem;font-weight:650;color:#49352b}
+.sj-standard-name strong{color:#70584a;font-size:.88rem;font-weight:700;white-space:nowrap}
+.sj-standard-qty{display:flex;align-items:center;gap:.35rem;flex:0 0 auto;color:#70584a;font-size:.82rem}
+@media(max-width:560px){
+ .sj-bundle-card{padding:.85rem .8rem}
+ .sj-standard-product{align-items:flex-start;flex-direction:column}
+ .sj-standard-qty{align-self:flex-end}
+}
 </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen py-10 px-4">
