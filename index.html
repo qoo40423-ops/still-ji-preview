@@ -598,6 +598,48 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 #sjDeliveryAnnouncement button:disabled{background:#c9c3b9;color:#fff;cursor:not-allowed;transform:none!important}
 @media(max-width:560px){#sjDeliveryAnnouncement{padding:.55rem}#sjDeliveryAnnouncement .sj-announcement-panel{max-height:94vh;padding:1rem;border-radius:1rem}#sjDeliveryAnnouncement ul{font-size:.9rem;line-height:1.6}}
 </style>
+<style id="sj-2027-delivery-ui-polish">
+/* 2027 春節宅配選項：一致字級、咖啡色互動與單卡提醒 */
+#sjDeliveryAnnouncement .sj-announcement-panel{color:#49352b}
+#sjDeliveryAnnouncement .sj-announcement-kicker{color:#8a6b4e}
+#sjDeliveryAnnouncement h2{color:#49352b;font-size:1.45rem}
+#sjDeliveryAnnouncement .sj-announcement-period{color:#70584a;font-size:1rem}
+#sjDeliveryAnnouncement .sj-announcement-note{margin:.8rem 0;padding:1rem 1.1rem;border:1px solid #e9dfd1;border-left:3px solid #b79a68;border-radius:.85rem;background:#f8f4ec;color:#49352b;line-height:1.85}
+#sjDeliveryAnnouncement .sj-announcement-note strong{display:block;margin-bottom:.25rem;color:#70584a;font-size:.9rem}
+#sjDeliveryAnnouncement .sj-announcement-note p{margin:0;color:#5d493d;font-size:.9rem;font-weight:500;line-height:1.85}
+#sjDeliveryAnnouncement .sj-announcement-ack{border-color:#e2d6c8;background:#fffdf9;color:#49352b;font-size:.88rem;line-height:1.7}
+#sjDeliveryAnnouncement .sj-announcement-ack input{accent-color:#49352b}
+#sjDeliveryAnnouncement button{background:#49352b;color:#fffaf2;border-radius:999px;font-family:var(--sj-font)!important}
+#sjDeliveryAnnouncement button:hover:not(:disabled){background:#624838}
+#sjDeliveryAnnouncement button:disabled{background:#d8d0c7;color:#fff}
+.sj-delivery-accordion{border-color:#e9dfd1;background:#fffdf9}
+.sj-delivery-accordion>summary{font-family:var(--sj-font)!important;font-size:.95rem;font-weight:750;color:#49352b}
+.sj-delivery-accordion>summary::before{color:#8b6b4f}
+.sj-delivery-accordion[open]>summary{background:#f6f0e7;border-bottom-color:#e9dfd1}
+.sj-delivery-content,.sj-delivery-content *{font-family:var(--sj-font)!important;box-sizing:border-box}
+.sj-bundle-card{gap:.55rem;border-color:#e9dfd1;background:#fffefa}
+.sj-bundle-heading{display:flex;align-items:center;gap:.65rem;margin:0;cursor:pointer;font-size:.9rem;line-height:1.6}
+.sj-bundle-heading input[type=checkbox],.sj-standard-name input[type=checkbox]{width:1.08rem;height:1.08rem;flex:0 0 auto;margin:0;accent-color:#49352b}
+.sj-bundle-title{font-size:.92rem!important;font-weight:750!important;color:#49352b!important;line-height:1.6}
+.sj-bundle-price-line{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap}
+.sj-bundle-price{font-size:1rem;font-weight:800;color:#49352b;letter-spacing:0}
+.sj-bundle-price-line del{font-size:.82rem;color:#9a8b7d;font-weight:500}
+.sj-bundle-bag strong{font-size:.84rem;color:#70584a;font-weight:650}
+.sj-bundle-qty{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;font-size:.82rem;color:#70584a;font-weight:600}
+.sj-bundle-qty input,.sj-standard-qty input{width:4.2rem!important;min-height:2.25rem!important;padding:.3rem!important;text-align:center;border:1px solid #ded2c3!important;border-radius:.55rem!important;background:#fffefa!important;color:#49352b!important;font-size:.88rem!important}
+.sj-bundle-qty input:disabled,.sj-standard-qty input:disabled{background:#f1eee9!important;color:#9b9188!important}
+.sj-standard-product{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.85rem .9rem;background:#fffefa;border:1px solid #e9dfd1;border-radius:.85rem;font-size:.9rem;line-height:1.6}
+.sj-standard-name{display:flex;align-items:center;gap:.55rem;min-width:0;font-size:.9rem;font-weight:650;color:#49352b}
+.sj-standard-name strong{color:#70584a;font-size:.88rem;font-weight:700;white-space:nowrap}
+.sj-standard-qty{display:flex;align-items:center;gap:.35rem;flex:0 0 auto;color:#70584a;font-size:.82rem}
+@media(max-width:560px){
+ #sjDeliveryAnnouncement .sj-announcement-panel{padding:1rem}
+ #sjDeliveryAnnouncement .sj-announcement-note{padding:.8rem .9rem}
+ .sj-bundle-card{padding:.85rem .8rem}
+ .sj-standard-product{align-items:flex-start;flex-direction:column}
+ .sj-standard-qty{align-self:flex-end}
+}
+</style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen py-10 px-4">
 <nav class="sj-top-nav" aria-label="網站主要導覽"><div class="sj-top-nav-inner">
@@ -989,27 +1031,36 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
   <div class="sj-delivery-content">
     <div class="sj-bundle-grid">
       <article class="sj-bundle-card">
-        <div class="sj-bundle-heading"><label class="sj-bundle-pick" aria-label="選擇6入4盒組合"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1400" onchange="calculateCart()"></label><div class="sj-bundle-title">6入 × 4盒｜共24顆</div></div>
-        <div><div class="sj-bundle-price">春節早鳥價 $1,400</div><div class="sj-bundle-meta">(原價含運 $1,430，早鳥現省 $30！)</div></div>
+        <label class="sj-bundle-heading" for="check_1">
+          <input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1400" onchange="calculateCart()">
+          <span class="sj-bundle-title">6入 × 4盒｜共24顆</span>
+        </label>
+        <div class="sj-bundle-price-line"><span class="sj-bundle-price">春節早鳥價 NT$1,400</span><del>NT$1,430</del></div>
         <div class="sj-bundle-bag"><strong>每組附 4 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
-          <label class="sj-bundle-qty">組數 <input type="number" id="qty_1" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
+          <label class="sj-bundle-qty"><input type="number" id="qty_1" min="1" value="1" disabled oninput="calculateCart()" aria-label="6入4盒組合數量">組</label>
         </div>
       </article>
       <article class="sj-bundle-card">
-        <div class="sj-bundle-heading"><label class="sj-bundle-pick" aria-label="選擇6入10盒組合"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3100" onchange="calculateCart()"></label><div class="sj-bundle-title">6入 × 10盒｜共60顆</div></div>
-        <div><div class="sj-bundle-price">春節早鳥價 $3,100</div><div class="sj-bundle-meta">(原價含運 $3,370，早鳥現省 $270！)</div></div>
+        <label class="sj-bundle-heading" for="check_2">
+          <input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3100" onchange="calculateCart()">
+          <span class="sj-bundle-title">6入 × 10盒｜共60顆</span>
+        </label>
+        <div class="sj-bundle-price-line"><span class="sj-bundle-price">春節早鳥價 NT$3,100</span><del>NT$3,370</del></div>
         <div class="sj-bundle-bag"><strong>每組附 10 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
-          <label class="sj-bundle-qty">組數 <input type="number" id="qty_2" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
+          <label class="sj-bundle-qty"><input type="number" id="qty_2" min="1" value="1" disabled oninput="calculateCart()" aria-label="6入10盒組合數量">組</label>
         </div>
       </article>
       <article class="sj-bundle-card">
-        <div class="sj-bundle-heading"><label class="sj-bundle-pick" aria-label="選擇6入15盒組合"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4500" onchange="calculateCart()"></label><div class="sj-bundle-title">6入 × 15盒｜共90顆</div></div>
-        <div><div class="sj-bundle-price">春節早鳥價 $4,500</div><div class="sj-bundle-meta">(原價含運 $4,970，早鳥現省 $470！)</div></div>
+        <label class="sj-bundle-heading" for="check_3">
+          <input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4500" onchange="calculateCart()">
+          <span class="sj-bundle-title">6入 × 15盒｜共90顆</span>
+        </label>
+        <div class="sj-bundle-price-line"><span class="sj-bundle-price">春節早鳥價 NT$4,500</span><del>NT$4,970</del></div>
         <div class="sj-bundle-bag"><strong>每組附 15 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
-          <label class="sj-bundle-qty">組數 <input type="number" id="qty_3" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
+          <label class="sj-bundle-qty"><input type="number" id="qty_3" min="1" value="1" disabled oninput="calculateCart()" aria-label="6入15盒組合數量">組</label>
         </div>
       </article>
     </div>
@@ -1019,8 +1070,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
   <summary>12入宅配</summary>
   <div class="sj-delivery-content">
     <label class="sj-standard-product">
-      <span class="text-sm font-medium">12入禮盒 <strong class="text-amber-700">NT$600／盒</strong></span>
-      <span class="flex items-center gap-2"><input type="checkbox" name="productCheck" id="check_12" value="12入禮盒" data-price="600" onchange="calculateCart()" class="w-4 h-4"><input type="number" id="qty_12" min="1" value="1" disabled oninput="calculateCart()" class="w-16 px-2 py-1 text-center border border-gray-300 rounded-md bg-gray-100 text-sm" aria-label="12入禮盒數量">盒</span>
+      <span class="sj-standard-name"><input type="checkbox" name="productCheck" id="check_12" value="12入禮盒" data-price="600" onchange="calculateCart()">12入禮盒 <strong>NT$600／盒</strong></span>
+      <span class="sj-standard-qty"><input type="number" id="qty_12" min="1" value="1" disabled oninput="calculateCart()" aria-label="12入禮盒數量">盒</span>
     </label>
   </div>
 </details>
@@ -1028,8 +1079,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
   <summary>15入宅配</summary>
   <div class="sj-delivery-content">
     <label class="sj-standard-product">
-      <span class="text-sm font-medium">15入禮盒 <strong class="text-amber-700">NT$750／盒</strong></span>
-      <span class="flex items-center gap-2"><input type="checkbox" name="productCheck" id="check_15" value="15入禮盒" data-price="750" onchange="calculateCart()" class="w-4 h-4"><input type="number" id="qty_15" min="1" value="1" disabled oninput="calculateCart()" class="w-16 px-2 py-1 text-center border border-gray-300 rounded-md bg-gray-100 text-sm" aria-label="15入禮盒數量">盒</span>
+      <span class="sj-standard-name"><input type="checkbox" name="productCheck" id="check_15" value="15入禮盒" data-price="750" onchange="calculateCart()">15入禮盒 <strong>NT$750／盒</strong></span>
+      <span class="sj-standard-qty"><input type="number" id="qty_15" min="1" value="1" disabled oninput="calculateCart()" aria-label="15入禮盒數量">盒</span>
     </label>
   </div>
 </details>
@@ -2298,8 +2349,7 @@ function closeBrandStory() {
     </ul>
     <div class="sj-announcement-period">春節前最後出貨日：02/03（三）</div>
     <ul><li><strong>暫停出貨期間：02/04（四）～02/09（二）</strong><br>期間暫停宅配服務，請提前安排訂購與收貨時間。</li></ul>
-    <p class="sj-announcement-note"><strong>提醒您：</strong></p>
-    <p class="sj-announcement-note" style="color:#a93636;font-weight:900;">春節期間物流繁忙，配送時程可能有所延誤，出貨日期僅代表商品寄出日期，<br>恕無法保證實際到貨時間，請務必預留充足的配送緩衝時間。</p>
+    <div class="sj-announcement-note"><strong>提醒您</strong><p>春節期間物流繁忙，配送時程可能有所延誤，出貨日期僅代表商品寄出日期，恕無法保證實際到貨時間，請務必預留充足的配送緩衝時間。</p></div>
     <label class="sj-announcement-ack">
       <input type="checkbox" id="sjDeliveryAnnouncementCheck" disabled>
       <span>我已了解上述配送調整，並同意配合物流安排及可能的到貨延遲。</span>
