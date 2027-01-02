@@ -1612,8 +1612,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                 for (const [id, boxes] of [['1',4],['2',10],['3',15]]) {
                     if (document.getElementById('check_'+id).checked) {
                         const quantity = Math.max(1,qty('qty_'+id));
-                        const bi=Number(id),withBag=document.getElementById('bagMode_'+bi)?.value==='included';
-                        eggBundles.push({boxesPerBundle:boxes,quantity,bagsIncluded:withBag?boxes*quantity:0});
+                        const bi=Number(id),withBag=true;
+                        eggBundles.push({boxesPerBundle:boxes,quantity,bagsIncluded:boxes*quantity});
                     }
                 }
                 add('蛋黃酥',6,eggBundles.reduce((sum,x)=>sum+x.boxesPerBundle*x.quantity,0));
