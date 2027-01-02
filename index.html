@@ -2430,8 +2430,9 @@ function closeBrandStory() {
 (function(){
  const active=true; // Preview 專用：先顯示春節早鳥卡片。
  const promo=document.getElementById('homeDouble11Card'),awards=document.getElementById('homeAwardsCard');
- if(promo){promo.hidden=false;}
- if(awards){awards.hidden=true;}
+ // 將春節優惠整合到獎盃照片旁，避免舊版獨立優惠卡覆蓋此區。
+ if(promo){promo.hidden=true;}
+ if(awards){awards.hidden=false;}
  const prices=[1400,3100,4500];
  prices.forEach((price,i)=>{
    const label=document.getElementById('bundlePrice_'+(i+1));
