@@ -870,6 +870,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 
         <!-- 填寫訂單區 -->
         <div id="formBlock" class="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
+            <div id="orderEntryContent">
             <div class="sj-shipping-heading">
               <h2 id="formTitle" class="text-xl font-bold text-gray-700">✨ 填寫現場自取預訂單</h2>
               <button type="button" id="shippingRulesButton" class="sj-shipping-link hidden" onclick="showShippingRules()" aria-label="查看宅配運費與配送規則">↗ 查看運費規則</button>
@@ -1149,6 +1150,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             </div>
         </div>
 
+            </div>
+
         <!-- 成功頁面 (自取) -->
         <div id="successPagePickup" class="hidden bg-white shadow-md rounded-2xl p-6 sm:p-8 border border-emerald-100 text-center space-y-5">
             <div class="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl mx-auto font-bold">✓</div>
@@ -1269,6 +1272,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             document.getElementById('shippingRulesPage').classList.add('hidden');
             document.getElementById('orderFormPage').classList.remove('hidden');
             document.getElementById('formBlock').classList.remove('hidden');
+            document.getElementById('orderEntryContent').classList.remove('hidden');
             document.getElementById('successPagePickup').classList.add('hidden');
             document.getElementById('successPageDelivery').classList.add('hidden');
             document.getElementById('successPagePickup').style.display = '';
@@ -2023,7 +2027,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             const deliveryPage = document.getElementById('successPageDelivery');
             // Keep the order-form page visible and swap the form for the matching success panel.
             page.classList.remove('hidden');
-            formBlock.classList.add('hidden');
+            formBlock.classList.remove('hidden');
+            document.getElementById('orderEntryContent').classList.add('hidden');
             pickupPage.classList.add('hidden');
             deliveryPage.classList.add('hidden');
             if (order.mode === '現場自取') {
