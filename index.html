@@ -643,6 +643,19 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
  .sj-standard-qty{align-self:auto;gap:.25rem;font-size:.78rem}
 }
 </style>
+
+<style id="sj-promo-image-opening">
+.sj-promo-splash {display:grid;place-items:center;padding:4.5rem 1rem 1.25rem;background:#f7f2e9;}
+.sj-promo-splash-inner {width:min(100%,900px);margin:auto;display:flex;flex-direction:column;align-items:center;gap:1rem;padding:0 0 1rem;}
+.sj-promo-splash-image {display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 125px);object-fit:contain;border-radius:12px;box-shadow:0 12px 36px rgba(73,53,43,.14);}
+.sj-promo-splash .story-enter {margin:0;flex-shrink:0;}
+@media(max-width:600px){
+ .sj-promo-splash {padding:4.25rem .65rem .8rem;}
+ .sj-promo-splash-inner {gap:.75rem;}
+ .sj-promo-splash-image {max-height:calc(100svh - 115px);border-radius:8px;}
+ .sj-promo-splash .story-enter {padding:.8rem 1.6rem;font-size:.9rem;}
+}
+</style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen py-10 px-4">
 <nav class="sj-top-nav" aria-label="網站主要導覽"><div class="sj-top-nav-inner">
@@ -657,38 +670,16 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 </div></div></nav>
 
 
-    <section id="brandSplash" class="brand-splash story-opening" aria-label="紀家烘焙坊品牌故事">
-      <button type="button" class="story-skip" onclick="closeBrandStory()">略過故事 →</button>
-      <div class="story-scroll">
-        <div class="story-head">
-          <div class="story-brand-inline">
-            <div class="story-brand-mark">紀家烘焙坊</div>
-            <img class="story-official-logo" src="https://qoo40423-ops.github.io/STILL-JI/images/stillji-logo-transparent.png" alt="Still Ji 官方標誌">
-          </div>
-          
-          <div class="story-gold-line"></div>
-        </div>
-        <div class="story-content-layout">
-          <figure class="story-awards-photo story-reveal">
-            <img src="https://qoo40423-ops.github.io/STILL-JI/images/six-awards-real.jpg" alt="紀家烘焙坊六屆台灣百大糕餅伴手禮獎盃與橘色禮盒實拍" fetchpriority="high">
-            <figcaption>六屆榮耀・真實獎盃紀錄</figcaption>
-          </figure>
-          <div class="story-copy">
-                <div class="brand-honors" aria-label="品牌獲獎紀錄">
-                    <p>🏆 連續六屆入選台灣百大糕餅伴手禮</p>
-                    <p>🏆 彰化唯一｜六屆肯定</p>
-                </div>
-                <div class="brand-story">
-                    <p>一座獎盃，是一次肯定。<br>六座獎盃，是紀家一路堅持的累積。</p>
-                    <p>從第一次入選，到今年第六屆，<br>我們始終堅持對品質的要求。</p>
-                    <p>每日純手工現做，<br>金黃酥皮層層堆疊，<br>紅土鹹蛋黃 × 細緻豆沙，<br>酥、香、鹹、甜，比例剛剛好。</p>
-                    <p class="brand-story-ending">不是只有中秋節才能吃到的蛋黃酥，<br>而是想吃的每一天，都能吃到的紀家。</p>
-                </div>
-          </div>
-        </div>
-
+    <section id="brandSplash" class="brand-splash story-opening sj-promo-splash" aria-label="2027 春節早鳥優惠">
+      <button type="button" class="story-skip" onclick="closeBrandStory()">略過優惠 →</button>
+      <div class="sj-promo-splash-inner">
+        <img
+          class="sj-promo-splash-image"
+          src="https://raw.githubusercontent.com/qoo40423-ops/still-ji-preview/main/001_%E6%98%A5%E7%AF%80_vivipic%20(1).png"
+          alt="紀家烘焙坊 2027 春節早鳥優惠活動"
+          fetchpriority="high"
+        >
         <button type="button" class="story-enter" onclick="closeBrandStory()">進入紀家烘焙坊</button>
-        <p class="story-caption">SCROLL TO DISCOVER OUR STORY</p>
       </div>
     </section>
 
