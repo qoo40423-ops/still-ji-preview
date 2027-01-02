@@ -1252,9 +1252,12 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         ];
         // 宅配指定日期已額滿，不影響現場自取。
         const deliveryFullDates = ["2026-11-09", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-11", "2026-12-15", "2026-12-14", "2026-12-10", "2026-12-21", "2026-12-16", "2026-12-22", "2026-12-17", "2026-12-18"];
+        // 春節暫停宅配出貨期間：僅限制宅配日期，自取不受影響。
+        const deliveryPauseDates = ["2027-02-04", "2027-02-05", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-09"];
         function isClosedOrderDate_(date) {
             return disabledDates.includes(date) ||
-                (document.getElementById("orderMode").value === "delivery" && deliveryFullDates.includes(date));
+                (document.getElementById("orderMode").value === "delivery" &&
+                 (deliveryFullDates.includes(date) || deliveryPauseDates.includes(date)));
         }
 
         let pendingOrderData = null;
