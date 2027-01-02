@@ -753,10 +753,6 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 
                 
                 
-                <div class="brand-awards" id="homeAwardsCard">
-                    <img src="https://qoo40423-ops.github.io/STILL-JI/images/six-awards-real.jpg" alt="紀家烘焙坊六屆獲獎獎盃實拍" loading="lazy">
-                    <p><strong>六屆肯定，持續用心</strong>每一份支持，都是我們繼續堅持手作的動力。</p>
-                </div>
                 <div class="sj-home-promo" id="homeDouble11Card" hidden>
                   <div class="sj-promo-content sj-promo-content-new">
                     <span class="sj-promo-eyebrow">2027 LUNAR NEW YEAR · 宅配限定</span>
@@ -2432,9 +2428,7 @@ function closeBrandStory() {
  const now=Date.now();
  const active=now>=promoStart && now<promoEnd;
  const promo=document.getElementById('homeDouble11Card');
- const awards=document.getElementById('homeAwardsCard');
  if(promo) promo.hidden=false;
- if(awards) awards.hidden=active;
  const prices=[1400,3100,4500];
  prices.forEach((price,i)=>{
    const label=document.getElementById('bundlePrice_'+(i+1));
