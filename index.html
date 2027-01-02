@@ -1156,7 +1156,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         <div id="successPagePickup" class="hidden bg-white shadow-md rounded-2xl p-6 sm:p-8 border border-emerald-100 text-center space-y-5">
             <div class="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-3xl mx-auto font-bold">✓</div>
             <div class="space-y-3">
-                <h2 class="text-2xl font-black text-emerald-800">自取訂單已成立</h2>
+                <h2 id="sjPickupSuccessTitle" class="text-2xl font-black text-emerald-800">自取訂單已送出</h2>
+                <p id="sjPickupConfirmStatus" class="text-sm text-amber-800">訂單資料確認中，請勿重複送出。</p>
                 <div class="rounded-xl bg-emerald-50/70 border border-emerald-100 p-4 text-left space-y-2 text-sm">
                     <p><strong>訂單編號：</strong><span id="finalOrderIdPickup" class="font-mono font-bold text-gray-900 break-all">---</span></p>
                     <p><strong>訂單預覽金額：</strong><span id="finalPricePickup" class="font-bold text-amber-700">0</span></p>
@@ -1175,7 +1176,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         <div id="successPageDelivery" class="hidden bg-white shadow-md rounded-2xl p-8 border border-amber-100 text-left space-y-5">
             <div class="text-center space-y-2">
                 <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-3xl mx-auto font-bold">✓</div>
-                <h2 class="text-2xl font-black text-amber-700">宅配訂單已成立</h2>
+                <h2 id="sjDeliverySuccessTitle" class="text-2xl font-black text-amber-700">宅配訂單已送出</h2>
+                <p id="sjDeliveryConfirmStatus" class="text-sm text-amber-800">訂單資料確認中，請勿重複送出。</p>
             </div>
             
             <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-2 text-sm text-gray-800">
@@ -2052,11 +2054,19 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             if (order.mode === '現場自取') {
                 document.getElementById('finalOrderIdPickup').textContent = order.orderId || '';
                 document.getElementById('finalPricePickup').textContent = 'NT$ ' + Number(order.totalPrice || 0).toLocaleString('zh-TW');
+                document.getElementById('sjPickupSuccessTitle').textContent = testConfirmed ? '自取訂單已成立' : '自取訂單已送出';
+                document.getElementById('sjPickupConfirmStatus').textContent = testConfirmed
+                    ? '已確認訂單資料，請保存訂單編號。'
+                    : '訂單已送出，正在確認資料；請勿重複提交。若稍後仍未更新，可使用訂單查詢確認。';
                 pickupPage.classList.remove('hidden');
                 pickupPage.style.setProperty('display', 'block', 'important');
             } else {
                 document.getElementById('finalOrderIdDelivery').textContent = order.orderId || '';
                 document.getElementById('finalPriceDelivery').textContent = 'NT$ ' + Number(order.totalPrice || 0).toLocaleString('zh-TW');
+                document.getElementById('sjDeliverySuccessTitle').textContent = testConfirmed ? '宅配訂單已成立' : '宅配訂單已送出';
+                document.getElementById('sjDeliveryConfirmStatus').textContent = testConfirmed
+                    ? '已確認訂單資料，請保存訂單編號。'
+                    : '訂單已送出，正在確認資料；請勿重複提交。若稍後仍未更新，可使用訂單查詢確認。';
                 deliveryPage.classList.remove('hidden');
                 deliveryPage.style.setProperty('display', 'block', 'important');
             }
@@ -2160,6 +2170,10 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                 // A network error does not prove the server failed to receive the request.
                 console.warn('TEST POST 未能取得傳送確認：',error);
             }
+            // 先呈現訂單與匯款資訊；JSONP 查詢只更新確認狀態，不再控制成立頁是否出現。
+            // 即使查詢服務逾時，客人仍看得到訂單編號、金額與付款資訊，且送單鎖保持啟用。
+            testConfirmed = false;
+            showConfirmedTestOrder(order);
             submitBtn.innerText = '正在確認訂單資料…';
             let confirmed = false;
             for (let attempt = 0; attempt < 3; attempt++) {
@@ -2172,8 +2186,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                 showConfirmedTestOrder(order);
             } else {
                 submitBtn.innerText = '已送出，請勿重複提交';
-                alert('尚未取得訂單寫入確認。\n訂單編號：' + order.orderId +
-                    '\n請勿重複送出。請先到 TEST 試算表核對訂單編號，或聯繫店家人工查詢。');
+                const status = document.getElementById(order.mode === '現場自取' ? 'sjPickupConfirmStatus' : 'sjDeliveryConfirmStatus');
+                if (status) status.textContent = '訂單已送出，但自動核對暫時沒有回覆。請勿重複提交；可先保存訂單編號，並透過訂單查詢或官方 LINE 確認。';
             }
         }
 
