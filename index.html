@@ -657,64 +657,9 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 }
 </style>
 
-<style id="sj-awards-promo-copy">
-/* 獎盃照片保留，右側文字改為春節早鳥優惠 */
-.brand-awards.sj-awards-promo{
-  display:grid!important;
-  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;
-  align-items:center;
-  gap:1.15rem;
-  max-width:52rem;
-  padding:1.15rem;
-}
-.brand-awards.sj-awards-promo>img{
-  width:100%;
-  max-height:330px;
-  object-fit:contain;
-  background:#fff;
-}
-.sj-awards-promo-copy{min-width:0;text-align:left;color:#70584a}
-.sj-awards-promo-kicker{display:block;color:#a18450;font-size:.67rem;font-weight:800;letter-spacing:.1em;line-height:1.5}
-.sj-awards-promo-copy h2{margin:.25rem 0 .25rem;color:#49352b;font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(1.2rem,2.5vw,1.65rem);font-weight:800;line-height:1.4}
-.sj-awards-promo-lead{margin:0 0 .65rem;color:#806f60;font-size:.82rem;line-height:1.6}
-.sj-awards-promo-section{padding:.55rem 0;border-top:1px solid #e9dfd1}
-.sj-awards-promo-section>strong{display:block;margin:0 0 .3rem;color:#49352b;font-size:.84rem}
-.sj-awards-promo-section p{margin:.16rem 0;color:#70584a;font-size:.78rem;line-height:1.55}
-.sj-awards-promo-section p b{color:#9b252b;font-size:.88rem;white-space:nowrap}
-.sj-awards-promo-period{margin:.45rem 0 .15rem;color:#9b252b;font-size:.8rem;font-weight:800}
-.sj-awards-promo-note{margin:.1rem 0 .6rem;color:#8a7b6d;font-size:.68rem;line-height:1.5}
-.sj-awards-promo-button{border:0;border-radius:999px;background:#49352b;color:#fffaf2;padding:.65rem 1rem;font-size:.8rem;font-weight:800;cursor:pointer}
-.sj-awards-promo-button:hover{background:#624838}
-@media(max-width:600px){
- .brand-awards.sj-awards-promo{grid-template-columns:1fr!important;gap:.75rem;padding:.85rem}
- .brand-awards.sj-awards-promo>img{max-height:210px}
- .sj-awards-promo-copy h2{font-size:1.35rem}
- .sj-awards-promo-section p{font-size:.76rem}
-}
-</style>
 
-<style id="sj-story-spring-promo">
-.sj-story-promo-layout{margin:1rem auto 1.2rem!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center}
-.sj-story-promo-layout .story-awards-photo img{max-height:min(58vh,620px);object-fit:contain;background:#fff}
-.sj-story-promo-copy{text-align:left}
-.sj-story-promo-kicker{display:block;color:#a18450;font-size:.72rem;font-weight:800;letter-spacing:.1em;line-height:1.6;margin-bottom:.45rem}
-.sj-story-promo-copy h3{margin:0 0 .85rem;color:#49352b;font-family:"Noto Serif TC","Songti TC",serif;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.55}
-.sj-story-promo-section{padding:.65rem 0;border-top:1px solid #e9dfd1}
-.sj-story-promo-section strong{display:block;color:#49352b;font-size:.88rem;margin-bottom:.4rem}
-.sj-story-promo-section p{margin:.28rem 0;color:#70584a;font-size:.86rem;line-height:1.7}
-.sj-story-promo-section b{color:#9b252b;font-size:1rem;white-space:nowrap}
-.sj-story-promo-period{margin:.65rem 0 .25rem;color:#9b252b;font-size:.9rem;font-weight:800}
-.sj-story-promo-note{margin:.25rem 0;color:#8a7b6d;font-size:.76rem;line-height:1.6}
-@media(max-width:760px){
- .sj-story-promo-layout{grid-template-columns:1fr;gap:.7rem}
- .sj-story-promo-layout .story-awards-photo{max-width:500px}
- .sj-story-promo-layout .story-awards-photo img{max-height:34vh;width:100%;object-fit:contain}
- .sj-story-promo-copy{padding:.1rem .2rem}
- .sj-story-promo-section{padding:.45rem 0}
- .sj-story-promo-section p{font-size:.82rem}
- .story-enter{margin-top:.5rem}
-}
-</style>
+
+
 
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen py-10 px-4">
@@ -730,32 +675,18 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 </div></div></nav>
 
 
-    <section id="brandSplash" class="brand-splash story-opening" aria-label="紀家烘焙坊 2027 春節早鳥優惠">
+    <section id="brandSplash" class="brand-splash story-opening sj-promo-splash" aria-label="2027 春節早鳥優惠">
       <button type="button" class="story-skip" onclick="closeBrandStory()">略過優惠 →</button>
-      <div class="story-scroll">
-        <div class="story-head">
-          <div class="story-brand-inline">
-            <img class="story-official-logo" src="https://qoo40423-ops.github.io/STILL-JI/images/stillji-logo-transparent.png" alt="紀家烘焙坊官方標誌">
-            <div class="story-brand-mark">紀家烘焙坊</div>
-          </div>
-          <div class="story-english">STILL JI · HANDMADE BAKERY</div>
-          <div class="story-gold-line"></div>
-          <h2 class="story-intro">春節早鳥優惠</h2>
-        </div>
-        <div class="story-content-layout sj-story-promo-layout">
-          <figure class="story-awards-photo">
-            <img src="https://qoo40423-ops.github.io/STILL-JI/images/six-awards-real.jpg" alt="紀家烘焙坊連續六屆入選台灣百大糕餅伴手禮獎盃實拍" fetchpriority="high">
-            <figcaption>連續六屆入選・台灣百大糕餅伴手禮</figcaption>
-          </figure>
-          <div class="story-copy sj-story-promo-copy">
-            <span class="sj-story-promo-kicker">2027 LUNAR NEW YEAR · 宅配限定</span>
-            <h3>新春送禮，就用紀家的手作好滋味！</h3>
-            <section class="sj-story-promo-section">
-              <strong>6 入蛋黃酥｜早鳥組合價（含提袋）</strong>
-              <p>4 盒（24 顆） <b>NT$1,400</b></p>
-              <p>10 盒（60 顆） <b>NT$3,100</b></p>
-              <p>15 盒（90 顆） <b>NT$4,500</b></p>
-            </section>
+      <div class="sj-promo-splash-inner">
+        <img
+          class="sj-promo-splash-image"
+          src="https://raw.githubusercontent.com/qoo40423-ops/still-ji-preview/main/001_%E6%98%A5%E7%AF%80_vivipic%20(1).png"
+          alt="紀家烘焙坊 2027 春節早鳥優惠活動"
+          fetchpriority="high"
+        >
+        <button type="button" class="story-enter" onclick="closeBrandStory()">進入紀家烘焙坊</button>
+      </div>
+    </section>
             <section class="sj-story-promo-section">
               <strong>12 入、15 入蛋黃酥｜滿額現折</strong>
               <p>滿 $3,000 折 $120　・　滿 $4,500 折 $180</p>
@@ -786,27 +717,9 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 
                 
                 
-                <div class="brand-awards sj-awards-promo" id="homeAwardsCard">
-                    <img src="https://qoo40423-ops.github.io/STILL-JI/images/six-awards-real.jpg" alt="紀家烘焙坊連續六屆入選台灣百大糕餅伴手禮獎盃實拍" loading="lazy">
-                    <div class="sj-awards-promo-copy">
-                      <span class="sj-awards-promo-kicker">2027 LUNAR NEW YEAR · 宅配限定</span>
-                      <h2>春節早鳥優惠</h2>
-                      <p class="sj-awards-promo-lead">新春送禮，就用紀家的手作好滋味！</p>
-                      <div class="sj-awards-promo-section">
-                        <strong>6 入蛋黃酥｜早鳥組合價</strong>
-                        <p>4 盒（24 顆）含提袋 <b>NT$1,400</b></p>
-                        <p>10 盒（60 顆）含提袋 <b>NT$3,100</b></p>
-                        <p>15 盒（90 顆）含提袋 <b>NT$4,500</b></p>
-                      </div>
-                      <div class="sj-awards-promo-section sj-awards-promo-discounts">
-                        <strong>12 入、15 入蛋黃酥｜滿額現折</strong>
-                        <p>滿 $3,000 折 $120　・　滿 $4,500 折 $180</p>
-                        <p>滿 $6,000 折 $240　・　滿 $7,500 折 $300</p>
-                      </div>
-                      <p class="sj-awards-promo-period">活動期間｜2027/01/05～01/19</p>
-                      <p class="sj-awards-promo-note">※ 6 入早鳥組合不列入滿額折扣門檻。</p>
-                      <button type="button" class="sj-awards-promo-button" onclick="showOrderChoices()">查看優惠並前往訂購 →</button>
-                    </div>
+                <div class="brand-awards" id="homeAwardsCard">
+                    <img src="https://qoo40423-ops.github.io/STILL-JI/images/six-awards-real.jpg" alt="紀家烘焙坊六屆獲獎獎盃實拍" loading="lazy">
+                    <p><strong>六屆肯定，持續用心</strong>每一份支持，都是我們繼續堅持手作的動力。</p>
                 </div>
                 <div class="sj-home-promo" id="homeDouble11Card" hidden>
                   <div class="sj-promo-content sj-promo-content-new">
@@ -2480,8 +2393,7 @@ function closeBrandStory() {
 (function(){
  const active=true; // Preview 專用：先顯示春節早鳥卡片。
  const promo=document.getElementById('homeDouble11Card'),awards=document.getElementById('homeAwardsCard');
- // 將春節優惠整合到獎盃照片旁，避免舊版獨立優惠卡覆蓋此區。
- if(promo){promo.hidden=true;}
+ if(promo){promo.hidden=false;}
  if(awards){awards.hidden=false;}
  const prices=[1400,3100,4500];
  prices.forEach((price,i)=>{
