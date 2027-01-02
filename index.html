@@ -1271,12 +1271,15 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             document.getElementById('orderChoicePage').classList.add('hidden');
             document.getElementById('shippingRulesPage').classList.add('hidden');
             document.getElementById('orderFormPage').classList.remove('hidden');
+            document.getElementById('orderFormPage').style.removeProperty('display');
             document.getElementById('formBlock').classList.remove('hidden');
+            document.getElementById('formBlock').style.removeProperty('display');
             document.getElementById('orderEntryContent').classList.remove('hidden');
+            document.getElementById('orderEntryContent').style.removeProperty('display');
             document.getElementById('successPagePickup').classList.add('hidden');
             document.getElementById('successPageDelivery').classList.add('hidden');
-            document.getElementById('successPagePickup').style.display = '';
-            document.getElementById('successPageDelivery').style.display = '';
+            document.getElementById('successPagePickup').style.removeProperty('display');
+            document.getElementById('successPageDelivery').style.removeProperty('display');
             updateMinDateAndValue();
             if (mode === 'delivery') showDeliveryAnnouncement();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2023,24 +2026,39 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         function showConfirmedTestOrder(order) {
             const page = document.getElementById('orderFormPage');
             const formBlock = document.getElementById('formBlock');
+            const entry = document.getElementById('orderEntryContent');
             const pickupPage = document.getElementById('successPagePickup');
             const deliveryPage = document.getElementById('successPageDelivery');
-            // Keep the order-form page visible and swap the form for the matching success panel.
+            if (!page || !formBlock || !entry || !pickupPage || !deliveryPage) {
+                console.error('訂單成立頁必要區塊不存在，無法切換畫面。');
+                alert('訂單已成立，但成立頁載入異常。請勿重複下單，請重新整理頁面找回訂單。');
+                return;
+            }
+
+            // Explicitly control both the hidden class and display style so inherited layout rules
+            // cannot leave the confirmed-order screen invisible.
             page.classList.remove('hidden');
+            page.style.setProperty('display', 'block', 'important');
             formBlock.classList.remove('hidden');
-            document.getElementById('orderEntryContent').classList.add('hidden');
+            formBlock.style.setProperty('display', 'block', 'important');
+            entry.classList.add('hidden');
+            entry.style.setProperty('display', 'none', 'important');
+
             pickupPage.classList.add('hidden');
+            pickupPage.style.setProperty('display', 'none', 'important');
             deliveryPage.classList.add('hidden');
+            deliveryPage.style.setProperty('display', 'none', 'important');
+
             if (order.mode === '現場自取') {
-                document.getElementById('finalOrderIdPickup').innerText = order.orderId;
-                document.getElementById('finalPricePickup').innerText = 'NT$ ' + Number(order.totalPrice || 0).toLocaleString('zh-TW');
+                document.getElementById('finalOrderIdPickup').textContent = order.orderId || '';
+                document.getElementById('finalPricePickup').textContent = 'NT$ ' + Number(order.totalPrice || 0).toLocaleString('zh-TW');
                 pickupPage.classList.remove('hidden');
-                pickupPage.style.display = 'block';
+                pickupPage.style.setProperty('display', 'block', 'important');
             } else {
-                document.getElementById('finalOrderIdDelivery').innerText = order.orderId;
-                document.getElementById('finalPriceDelivery').innerText = 'NT$ ' + Number(order.totalPrice || 0).toLocaleString('zh-TW');
+                document.getElementById('finalOrderIdDelivery').textContent = order.orderId || '';
+                document.getElementById('finalPriceDelivery').textContent = 'NT$ ' + Number(order.totalPrice || 0).toLocaleString('zh-TW');
                 deliveryPage.classList.remove('hidden');
-                deliveryPage.style.display = 'block';
+                deliveryPage.style.setProperty('display', 'block', 'important');
             }
             window.scrollTo({top:0,behavior:'smooth'});
         }
