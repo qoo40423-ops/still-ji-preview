@@ -554,8 +554,9 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 </style>
 <style id="sj-promo-cards-cleanup">
 .sj-promo-content-new{max-width:100%!important}
-.sj-promo-columns{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.15rem 0;text-align:left}
-.sj-promo-column{min-width:0;padding:1rem;border:1px solid #e8dbc5;border-radius:1rem;background:rgba(255,253,249,.82)}
+.sj-home-promo{max-width:54rem;padding:clamp(1.4rem,3.5vw,2.4rem) clamp(1.1rem,3.5vw,2.5rem)}
+.sj-promo-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.1rem,2.8vw,2rem);margin:1.4rem 0;text-align:left}
+.sj-promo-column{min-width:0;padding:clamp(1rem,2.2vw,1.45rem);border:1px solid #e8dbc5;border-radius:1rem;background:rgba(255,253,249,.82)}
 .sj-promo-column h3{font:700 1rem/1.5 "Noto Serif TC","Songti TC",serif;letter-spacing:.04em;margin:0 0 .8rem;padding-bottom:.55rem;border-bottom:1px solid #e8dbc5}
 .sj-promo-deal{display:grid;grid-template-columns:1fr auto;gap:.12rem .5rem;padding:.55rem 0;border-bottom:1px solid #eee5d9}
 .sj-promo-deal:last-of-type{border-bottom:0}
@@ -766,10 +767,10 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             <p class="sj-rules-note">6 入蛋黃酥與其他規格分箱計費；一般糕點另計運費。</p>
             <table class="sj-rules-table" aria-label="蛋黃酥12入15入運費"><thead><tr><th>12 入／15 入禮盒</th><th>宅配運費</th></tr></thead><tbody>
               <tr><td>合計 1～2 盒</td><td><strong>NT$170</strong></td></tr>
-              <tr><td>合計 3 盒以上，未達免運條件</td><td><strong>NT$210</strong></td></tr>
-              <tr><td>12 入滿 7 盒，或 15 入滿 5 盒</td><td><strong>免運費</strong></td></tr>
+              <tr><td>合計 3～10 盒</td><td><strong>NT$210</strong></td></tr>
+              <tr><td>自第 11 盒起</td><td>每增加一箱，依箱數另計運費</td></tr>
             </tbody></table>
-            <p class="sj-rules-note">12 入與 15 入可混裝，但免運門檻依各規格分別判定。未達免運時，宜蘭、花蓮、台東每件另加 NT$10；符合免運條件則免除此加價。蛋黃酥與一般糕點運費分開計算。</p>
+            <p class="sj-rules-note">12 入與 15 入可混搭，兩種規格合計盒數計算運費。宜蘭、花蓮、台東每件另加偏遠費 NT$10；自 2027/01/18 起，黑貓繁盛期每件運費另加 NT$10。蛋黃酥與一般糕點運費分開計算。</p>
           </div></details>
           <details class="sj-rules-card sj-rules-accordion">
             <summary>02｜老婆餅、太陽餅與土鳳梨酥運費 <span aria-hidden="true" class="sj-rule-plus">＋</span></summary><div class="sj-rule-body">
@@ -958,7 +959,10 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 .sj-delivery-content{padding:.85rem;display:grid;gap:.75rem}
 .sj-bundle-grid{display:grid;grid-template-columns:1fr;gap:.7rem}
 .sj-bundle-card{min-width:0;padding:.9rem .8rem;border:1px solid #e9dfd1;border-radius:.9rem;background:#fff;display:flex;flex-direction:column;gap:.55rem}
-.sj-bundle-title{font-size:.88rem;font-weight:750;color:#59483e}
+.sj-bundle-heading{display:flex;align-items:center;gap:.65rem;min-width:0}
+.sj-bundle-heading .sj-bundle-pick{flex:0 0 auto;padding:0;margin:0}
+.sj-bundle-heading .sj-bundle-pick input{width:1.05rem;height:1.05rem;accent-color:#8b3d46}
+.sj-bundle-heading .sj-bundle-title{min-width:0;font-size:.9rem;font-weight:750;color:#59483e}
 .sj-bundle-price{font-size:1.18rem;font-weight:800;color:#8b3d46;letter-spacing:-.02em}
 .sj-bundle-meta{font-size:.72rem;color:#89796b;line-height:1.6}
 .sj-bundle-bag{padding-top:.55rem;border-top:1px solid #f0e9df}
@@ -977,8 +981,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
   <div class="sj-delivery-content">
     <div class="sj-bundle-grid">
       <article class="sj-bundle-card">
-        <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1400" onchange="calculateCart()"> 選擇組合</label>
-        <div class="sj-bundle-title">6入 × 4盒｜共24顆</div>
+        <div class="sj-bundle-heading"><label class="sj-bundle-pick" aria-label="選擇6入4盒組合"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1400" onchange="calculateCart()"></label><div class="sj-bundle-title">6入 × 4盒｜共24顆</div></div>
         <div><div class="sj-bundle-price">春節早鳥價 $1,400</div><div class="sj-bundle-meta">(原價含運 $1,430，早鳥現省 $30！)</div></div>
         <div class="sj-bundle-bag"><strong>每組附 4 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
@@ -986,8 +989,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         </div>
       </article>
       <article class="sj-bundle-card">
-        <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3100" onchange="calculateCart()"> 選擇組合</label>
-        <div class="sj-bundle-title">6入 × 10盒｜共60顆</div>
+        <div class="sj-bundle-heading"><label class="sj-bundle-pick" aria-label="選擇6入10盒組合"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3100" onchange="calculateCart()"></label><div class="sj-bundle-title">6入 × 10盒｜共60顆</div></div>
         <div><div class="sj-bundle-price">春節早鳥價 $3,100</div><div class="sj-bundle-meta">(原價含運 $3,370，早鳥現省 $270！)</div></div>
         <div class="sj-bundle-bag"><strong>每組附 10 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
@@ -995,8 +997,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         </div>
       </article>
       <article class="sj-bundle-card">
-        <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4500" onchange="calculateCart()"> 選擇組合</label>
-        <div class="sj-bundle-title">6入 × 15盒｜共90顆</div>
+        <div class="sj-bundle-heading"><label class="sj-bundle-pick" aria-label="選擇6入15盒組合"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4500" onchange="calculateCart()"></label><div class="sj-bundle-title">6入 × 15盒｜共90顆</div></div>
         <div><div class="sj-bundle-price">春節早鳥價 $4,500</div><div class="sj-bundle-meta">(原價含運 $4,970，早鳥現省 $470！)</div></div>
         <div class="sj-bundle-bag"><strong>每組附 15 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
@@ -1706,15 +1707,17 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 
                 selectedItems = productList;
 
-                const regularFreeShipping = q12Count >= 7 || q15Count >= 5;
                 const totalRegularBoxes = q12Count + q15Count;
                 let shippingFee = 0;
-                if (productList.length > 0 && !regularFreeShipping) {
-                    if (totalRegularBoxes > 0) {
-                        // 6入4盒組合搭配12/15入合計1～3盒：整筆蛋黃酥基本運費210元；超過3盒則按12/15入原級距獨立計算。
-                        shippingFee = hasCheck1 && totalRegularBoxes <= 3 ? 210 : totalRegularBoxes <= 2 ? 170 : 210;
-                        if (isRemoteAddress()) shippingFee += Math.ceil(totalRegularBoxes / 10) * 10;
-                    }
+                if (totalRegularBoxes > 0) {
+                    // 12入與15入混搭合計計盒：1～2盒170元、3～10盒210元；每滿10盒另計一箱。
+                    const rate = parcelRatePreview(totalRegularBoxes, 10, 2);
+                    shippingFee = hasCheck1 && totalRegularBoxes <= 3 ? 210 : rate.fee;
+                    const parcels = hasCheck1 && totalRegularBoxes <= 3 ? 1 : rate.parcels;
+                    const remoteFee = isRemoteAddress() ? parcels * 10 : 0;
+                    const selectedShipDate = document.getElementById('orderDate')?.value || '';
+                    const peakFee = selectedShipDate >= '2027-01-18' ? parcels * 10 : 0;
+                    shippingFee += remoteFee + peakFee;
                 }
                 eggShippingComputed = shippingFee;
                 document.getElementById('summaryShippingFee').innerText = shippingFee.toLocaleString();
@@ -2288,7 +2291,7 @@ function closeBrandStory() {
     <p class="sj-announcement-note">提醒您：出貨日期不等於到貨日期。若有指定收件需求，請提早安排訂購，並預留配送緩衝時間。</p>
     <label class="sj-announcement-ack">
       <input type="checkbox" id="sjDeliveryAnnouncementCheck" disabled>
-      <span>我已了解，1/18 起春節期間恕無法指定到貨日期，且物流配送可能延遲；我願意提前安排訂購，並預留收貨時間。</span>
+      <span>我已了解上述配送調整，並同意配合物流安排及可能的到貨延遲。</span>
     </label>
     <div class="sj-announcement-actions">
       <span class="sj-announcement-count" id="sjDeliveryAnnouncementCount">請先閱讀公告（5 秒後可勾選）</span>
