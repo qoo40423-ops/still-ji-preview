@@ -937,7 +937,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 .sj-delivery-accordion[open]>summary::before{content:"－"}
 .sj-delivery-accordion[open]>summary{border-bottom:1px solid #eee5d9;background:#fbf6ed}
 .sj-delivery-content{padding:.85rem;display:grid;gap:.75rem}
-.sj-bundle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.sj-bundle-grid{display:grid;grid-template-columns:1fr;gap:.7rem}
 .sj-bundle-card{min-width:0;padding:.9rem .8rem;border:1px solid #e9dfd1;border-radius:.9rem;background:#fff;display:flex;flex-direction:column;gap:.55rem}
 .sj-bundle-title{font-size:.88rem;font-weight:750;color:#59483e}
 .sj-bundle-price{font-size:1.18rem;font-weight:800;color:#8b3d46;letter-spacing:-.02em}
@@ -954,7 +954,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 @media(max-width:640px){.sj-bundle-grid{grid-template-columns:1fr}.sj-bundle-card{padding:.9rem}.sj-bundle-controls{grid-template-columns:1fr 1fr;align-items:end}.sj-bundle-pick{align-self:center}.sj-bundle-qty{justify-content:flex-end}.sj-bundle-select{grid-column:1/-1}}
 </style>
 <details class="sj-delivery-accordion">
-  <summary>6入宅配優惠組合 <span class="text-xs font-normal text-gray-500">4／10／15盒</span></summary>
+  <summary>6入宅配優惠組合</summary>
   <div class="sj-delivery-content">
     <div class="sj-bundle-grid">
       <article class="sj-bundle-card">
@@ -964,7 +964,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         <div class="sj-bundle-controls">
           <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1430" onchange="calculateCart()"> 選擇組合</label>
           <label class="sj-bundle-qty">組數 <input type="number" id="qty_1" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
-          <div class="sj-bundle-select sj-bundle-included">固定附贈不織布提袋</div>
+          
         </div>
       </article>
       <article class="sj-bundle-card">
@@ -974,7 +974,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         <div class="sj-bundle-controls">
           <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3370" onchange="calculateCart()"> 選擇組合</label>
           <label class="sj-bundle-qty">組數 <input type="number" id="qty_2" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
-          <div class="sj-bundle-select sj-bundle-included">固定附贈不織布提袋</div>
+          
         </div>
       </article>
       <article class="sj-bundle-card">
@@ -982,9 +982,9 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         <div><div class="sj-bundle-price">NT$4,500</div><div class="sj-bundle-meta">春節早鳥價｜原價含運 $4,970，省 $470</div></div>
         <div class="sj-bundle-bag"><strong>每組附 15 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
-          <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" onchange="calculateCart()"> 選擇組合</label>
+          <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4970" onchange="calculateCart()"> 選擇組合</label>
           <label class="sj-bundle-qty">組數 <input type="number" id="qty_3" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
-          <div class="sj-bundle-select sj-bundle-included">固定附贈不織布提袋</div>
+          
         </div>
       </article>
     </div>
@@ -1022,22 +1022,6 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                     </div>
                     <p id="extraShippingNotice" class="hidden text-sm font-bold text-red-700" role="status">部分商品組合的配送費用需要由專人協助確認，請聯繫官方 LINE 客服。</p>
                 </section>
-
-                <!-- 加購不織布提袋專區 -->
-                <div id="bagSection" class="p-4 bg-amber-50/40 border border-amber-200 rounded-xl space-y-2">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-gray-800">🛍️ 加購不織布提袋</span>
-                            <span class="text-amber-700 text-xs font-bold ml-2">(NT$ 20 / 個)</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <input type="number" id="bagQty" min="0" step="1" value="0" oninput="calculateCart()" class="w-20 px-2 py-1 text-center border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-bold">
-                            <span class="text-xs text-gray-500">個</span>
-                        </div>
-                    </div>
-                    <p class="text-xs text-gray-600">可自由加購；提袋尺寸僅適用於蛋黃酥 6 入禮盒，其他禮盒無法裝入。</p>
-                    <p id="deliveryBagNotice" class="hidden text-xs text-amber-900">📦 宅配提醒：蛋黃酥 6 入禮盒宅配預設附塑膠背心袋；如需額外不織布提袋，可於上方加購（NT$20／個）。</p>
-                </div>
 
                 <!-- 金額小計 -->
                 <div class="bg-amber-50/70 border border-amber-100 rounded-xl p-4 space-y-2 text-sm text-gray-700">
@@ -1680,29 +1664,29 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                     const qtyInput = document.getElementById(`qty_${idStr}`);
 
                     if (cb.checked) {
-                        let qty = parseInt(qtyInput.value);
-                        if (isNaN(qty) || qty < 1) { qty = 1; }
+                        let qty = parseInt(qtyInput.value, 10);
+                        if (!Number.isFinite(qty) || qty < 1) qty = 1;
 
-                        // 6入組合不參與12／15入滿額折扣。
-                        const bi=Number(idStr),base={1:1430,2:3370,3:4970},withBagPrices={1:1400,2:3100,3:4500};
-                        const withBag=true;
-                        const price=isDouble11TW()?withBagPrices[bi]:base[bi];
-                        productPrice += price*qty;
-                        if(withBag)bundleIncludedBagQty += ({1:4,2:10,3:15}[bi]*qty);
-
-                        if (cb.id === 'check_1') {
-                            productList.push(`${cb.value} × ${qty}組`);
-                            hasCheck1 = true;
-                            hasSixInchesItem = true;
-                        } else if (cb.id === 'check_2' || cb.id === 'check_3') {
+                        if (idStr === '1' || idStr === '2' || idStr === '3') {
+                            // 6入優惠組合使用各自的含運原價／春節早鳥價。
+                            const bi = Number(idStr);
+                            const base = {1:1430, 2:3370, 3:4970};
+                            const promo = {1:1400, 2:3100, 3:4500};
+                            productPrice += (isDouble11TW() ? promo[bi] : base[bi]) * qty;
+                            bundleIncludedBagQty += ({1:4, 2:10, 3:15}[bi] * qty);
                             productList.push(`${cb.value} × ${qty}組`);
                             hasSixInchesItem = true;
-                        } else if (cb.id === 'check_12') {
+                            if (idStr === '1') hasCheck1 = true;
+                        } else if (idStr === '12') {
+                            productPrice += 600 * qty;
                             productList.push(`12入禮盒 × ${qty}盒`);
-                            q12Count += qty; qualifyingSubtotal += 600*qty;
-                        } else if (cb.id === 'check_15') {
+                            q12Count += qty;
+                            qualifyingSubtotal += 600 * qty;
+                        } else if (idStr === '15') {
+                            productPrice += 750 * qty;
                             productList.push(`15入禮盒 × ${qty}盒`);
-                            q15Count += qty; qualifyingSubtotal += 750*qty;
+                            q15Count += qty;
+                            qualifyingSubtotal += 750 * qty;
                         }
                     }
                 });
@@ -1723,10 +1707,9 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                 document.getElementById('summaryShippingFee').innerText = shippingFee.toLocaleString();
             }
 
-            const extraBagQty=Math.max(0,parseInt(document.getElementById('bagQty').value,10)||0);
-            bagQty=extraBagQty+bundleIncludedBagQty; bagPrice=extraBagQty*20;
-            if(bundleIncludedBagQty)selectedItems.push(`含提袋優惠價所附不織布提袋 × ${bundleIncludedBagQty}個`);
-            if(extraBagQty)selectedItems.push(`另加購不織布提袋 × ${extraBagQty}個`);
+            bagQty = bundleIncludedBagQty;
+            bagPrice = 0;
+            if (bundleIncludedBagQty) selectedItems.push(`含提袋優惠價所附不織布提袋 × ${bundleIncludedBagQty}個`);
             if(isDouble11TW()){if(qualifyingSubtotal>=7500)discountAmount=300;else if(qualifyingSubtotal>=6000)discountAmount=240;else if(qualifyingSubtotal>=4500)discountAmount=180;else if(qualifyingSubtotal>=3000)discountAmount=120;}
             if(discountAmount)selectedItems.push('春節滿額折扣 -NT$'+discountAmount.toLocaleString('zh-TW'));
 
@@ -1757,7 +1740,6 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         function calculateCart() {
             const mode = document.getElementById('orderMode').value;
             const cart = getCartDetails();
-            const bagSection = document.getElementById('bagSection');
             const bagFeeRow = document.getElementById('bagFeeRow');
             const shippingFeeRow = document.getElementById('shippingFeeRow');
 
@@ -1784,9 +1766,7 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
                 shippingFeeRow.classList.remove('hidden');
             }
 
-            // 自取與宅配皆可加購，宅配另顯示包裝提醒。
-            bagSection.classList.remove('hidden');
-            document.getElementById('deliveryBagNotice').classList.toggle('hidden', mode !== 'delivery');
+            // 不再顯示額外提袋加購；優惠組合內含提袋仍會記入訂單。
             if (cart.bagPrice > 0) {
                 bagFeeRow.classList.remove('hidden');
                 document.getElementById('summaryBagPrice').innerText = cart.bagPrice.toLocaleString();
@@ -2265,14 +2245,16 @@ function closeBrandStory() {
 </script>
 <script id="sj-home-promo-window">
 (function(){
- const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
- const date=[d.find(x=>x.type==='year').value,d.find(x=>x.type==='month').value,d.find(x=>x.type==='day').value].join('-');
  const active=Date.now() >= Date.parse('2027-01-05T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
  const promo=document.getElementById('homeDouble11Card'),awards=document.getElementById('homeAwardsCard');
- if(promo&&awards){promo.hidden=!active;awards.hidden=active;}const ps=[1400,3100,4500];ps.forEach((p,i)=>{const l=document.getElementById('bundlePrice_'+(i+1));if(l)l.textContent=active?'春節早鳥 NT
+ if(promo&&awards){promo.hidden=!active;awards.hidden=active;}
+ const prices=[1400,3100,4500];
+ prices.forEach((price,i)=>{
+   const label=document.getElementById('bundlePrice_'+(i+1));
+   if(label) label.textContent=active?'春節早鳥 NT$'+price.toLocaleString('zh-TW'):'6入組合價格依活動公告';
+ });
 })();
 </script>
-
 <script id="sj-bundle-savings-display">/* 春節早鳥價格由組合選項即時計算。 */</script>
 </body>
 </html>
