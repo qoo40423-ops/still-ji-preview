@@ -1271,6 +1271,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
             document.getElementById('formBlock').classList.remove('hidden');
             document.getElementById('successPagePickup').classList.add('hidden');
             document.getElementById('successPageDelivery').classList.add('hidden');
+            document.getElementById('successPagePickup').style.display = '';
+            document.getElementById('successPageDelivery').style.display = '';
             updateMinDateAndValue();
             if (mode === 'delivery') showDeliveryAnnouncement();
             window.scrollTo({ top: 0, behavior: 'smooth' });
