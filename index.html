@@ -954,37 +954,34 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
 @media(max-width:640px){.sj-bundle-grid{grid-template-columns:1fr}.sj-bundle-card{padding:.9rem}.sj-bundle-controls{grid-template-columns:1fr 1fr;align-items:end}.sj-bundle-pick{align-self:center}.sj-bundle-qty{justify-content:flex-end}.sj-bundle-select{grid-column:1/-1}}
 </style>
 <details class="sj-delivery-accordion">
-  <summary>6入宅配優惠組合</summary>
+  <summary>6入宅配</summary>
   <div class="sj-delivery-content">
     <div class="sj-bundle-grid">
       <article class="sj-bundle-card">
+        <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1400" onchange="calculateCart()"> 選擇組合</label>
         <div class="sj-bundle-title">6入 × 4盒｜共24顆</div>
-        <div><div class="sj-bundle-price">NT$1,400</div><div class="sj-bundle-meta">春節早鳥價｜原價含運 $1,430，省 $30</div></div>
+        <div><div class="sj-bundle-price">春節早鳥價 $1,400</div><div class="sj-bundle-meta">(原價含運 $1,430，早鳥現省 $30！)</div></div>
         <div class="sj-bundle-bag"><strong>每組附 4 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
-          <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_1" value="6入 × 4盒" data-price="1430" onchange="calculateCart()"> 選擇組合</label>
           <label class="sj-bundle-qty">組數 <input type="number" id="qty_1" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
-          
         </div>
       </article>
       <article class="sj-bundle-card">
+        <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3100" onchange="calculateCart()"> 選擇組合</label>
         <div class="sj-bundle-title">6入 × 10盒｜共60顆</div>
-        <div><div class="sj-bundle-price">NT$3,100</div><div class="sj-bundle-meta">春節早鳥價｜原價含運 $3,370，省 $270</div></div>
+        <div><div class="sj-bundle-price">春節早鳥價 $3,100</div><div class="sj-bundle-meta">(原價含運 $3,370，早鳥現省 $270！)</div></div>
         <div class="sj-bundle-bag"><strong>每組附 10 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
-          <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_2" value="6入 × 10盒" data-price="3370" onchange="calculateCart()"> 選擇組合</label>
           <label class="sj-bundle-qty">組數 <input type="number" id="qty_2" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
-          
         </div>
       </article>
       <article class="sj-bundle-card">
+        <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4500" onchange="calculateCart()"> 選擇組合</label>
         <div class="sj-bundle-title">6入 × 15盒｜共90顆</div>
-        <div><div class="sj-bundle-price">NT$4,500</div><div class="sj-bundle-meta">春節早鳥價｜原價含運 $4,970，省 $470</div></div>
+        <div><div class="sj-bundle-price">春節早鳥價 $4,500</div><div class="sj-bundle-meta">(原價含運 $4,970，早鳥現省 $470！)</div></div>
         <div class="sj-bundle-bag"><strong>每組附 15 個不織布提袋</strong></div>
         <div class="sj-bundle-controls">
-          <label class="sj-bundle-pick"><input type="checkbox" name="productCheck" id="check_3" value="6入 × 15盒" data-price="4970" onchange="calculateCart()"> 選擇組合</label>
           <label class="sj-bundle-qty">組數 <input type="number" id="qty_3" min="1" value="1" disabled oninput="calculateCart()" class="border rounded bg-gray-100"></label>
-          
         </div>
       </article>
     </div>
@@ -1613,12 +1610,8 @@ body h1,body h2,body h3,body h4,body h5,body h6,.brand-product-title{font-family
         }
 
         function isDouble11TW() {
-            const parts = new Intl.DateTimeFormat('en-CA', {
-                timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
-            }).formatToParts(new Date());
-            const d = Object.fromEntries(parts.map(x => [x.type, x.value]));
-            const day = Number(d.year + d.month + d.day);
-            return Date.now() >= Date.parse('2027-01-05T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
+            // Preview 專用：提前開啟春節早鳥價格與 12／15 入混搭滿額折抵。
+            return true;
         }
 
         function getCartDetails() {
@@ -2245,9 +2238,10 @@ function closeBrandStory() {
 </script>
 <script id="sj-home-promo-window">
 (function(){
- const active=Date.now() >= Date.parse('2027-01-05T00:00:00+08:00') && Date.now() < Date.parse('2027-01-20T00:00:00+08:00');
+ const active=true; // Preview 專用：先顯示春節早鳥卡片。
  const promo=document.getElementById('homeDouble11Card'),awards=document.getElementById('homeAwardsCard');
- if(promo&&awards){promo.hidden=!active;awards.hidden=active;}
+ if(promo){promo.hidden=false;}
+ if(awards){awards.hidden=true;}
  const prices=[1400,3100,4500];
  prices.forEach((price,i)=>{
    const label=document.getElementById('bundlePrice_'+(i+1));
